@@ -1,429 +1,402 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ahmet Çolak — Geometrik Derin Öğrenme &amp; Yapay Zeka</title>
-<meta name="description" content="Ahmet Çolak — AI researcher, data scientist, PhD candidate at Ege University. Geometric Deep Learning, Graph Neural Networks and structural bioinformatics." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cg transform='rotate(-30 12 12)'%3E%3Ccircle cx='7.3' cy='3.2' r='1.45'/%3E%3Crect x='5.5' y='4.7' width='3.6' height='14.6' rx='1.8'/%3E%3Crect x='14.9' y='4.7' width='3.6' height='14.6' rx='1.8'/%3E%3Ccircle cx='16.7' cy='20.8' r='1.45'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<style>
-html, body { background: #000000 !important; color: #ffffff; }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; }
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="meta.title">Ahmet Çolak — PhD Candidate · Geometric Deep Learning &amp; Graph Theory</title>
+<meta name="description" content="Ahmet Çolak — PhD candidate in Information Technology at Ege University. Geometric deep learning, graph neural networks, spectral graph theory, and mathematically grounded AI." data-i18n-attr="content:meta.desc" />
+<meta name="author" content="Ahmet Çolak" />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://ahmetcolak.xyz/" />
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
-html { scroll-behavior: smooth; }
-body{
-  background:#000000;
-  background: var(--bg, #000000);
-  color:#ffffff;
-  color: var(--text, #ffffff);
-  font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-  position: relative;
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ahmet Çolak" />
+<meta property="og:title" content="Ahmet Çolak — PhD Candidate · Geometric Deep Learning" data-i18n-attr="content:meta.ogTitle" />
+<meta property="og:description" content="Geometric deep learning, graph neural networks and spectral graph theory — academic portfolio, reports and CV." data-i18n-attr="content:meta.ogDesc" />
+<meta property="og:url" content="https://ahmetcolak.xyz/" />
+<meta property="og:image" content="https://ahmetcolak.xyz/assets/images/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ahmet Çolak — PhD Candidate · Geometric Deep Learning" />
+<meta name="twitter:image" content="https://ahmetcolak.xyz/assets/images/og-image.png" />
+
+<!-- schema.org Person -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ahmet Çolak",
+  "url": "https://ahmetcolak.xyz/",
+  "image": "https://ahmetcolak.xyz/assets/images/profile.svg",
+  "jobTitle": "PhD Candidate in Information Technology",
+  "email": "mailto:ahmetcolakofficial@hotmail.com",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Ege University", "department": "International Computer Institute" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Ege University" },
+    { "@type": "CollegeOrUniversity", "name": "İzmir Institute of Technology" }
+  ],
+  "knowsAbout": ["Geometric deep learning", "Graph neural networks", "Spectral graph theory", "Graph domination", "Algorithm design", "Interpretable AI"],
+  "sameAs": ["https://github.com/ahmetcolak251113", "https://linkedin.com/in/ahmetc0lak"]
 }
+</script>
 
-:root{
-  --bg:#000000; --text:#ffffff; --muted:#9a9a9a; --stat:#d8d8d8;
-  --border:rgba(255,255,255,.16); --border-soft:rgba(255,255,255,.12);
-  --logo:15.5px; --logo-mark:22px; --nav:14px; --nav-h:40px;
-  --btn:13.5px; --btn-h:40px; --hero-btn-h:42px; --h1:48px;
-  --lede:15.5px; --badge:12.5px; --stat-size:13.5px;
-  --header-y:22px; --header-x:40px; --stats-x:72px; --stats-y:36px;
-  --hero-gap:85px; --copy-max:860px; --lede-max:470px;
-}
+<!-- Fonts: Inter (body), Space Grotesk (headings), JetBrains Mono (meta/code) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-/* ---------- GRAIN ---------- */
-.grain{position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.16;width:200%;height:200%;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay;}
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="modulepreload" href="assets/js/main.js" />
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 
-/* ---------- HERO VIDEO ---------- */
-.hero-photo{position:absolute;inset:0;z-index:0;overflow:hidden;}
-.hero-photo video{width:100%;height:100%;object-fit:cover;display:block;}
-.hero-photo::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.18) 38%,rgba(0,0,0,.78) 100%);}
-body.no-video .hero-photo{display:none;}
-/* fallback ambient blobs visible when the video cannot load */
-.hero-photo--fallback{display:none;}
-body.no-video .hero-photo--fallback{display:block;position:fixed;inset:0;overflow:hidden;}
-.hero-photo--fallback b{position:absolute;border-radius:50%;filter:blur(80px);}
-.hero-photo--fallback b:nth-child(1){width:64vw;height:64vw;left:-18vw;top:-28vw;background:radial-gradient(circle at 32% 32%,rgba(120,150,210,.22),transparent 66%);}
-.hero-photo--fallback b:nth-child(2){width:48vw;height:48vw;right:-14vw;top:-10vw;background:radial-gradient(circle at 60% 40%,rgba(155,140,210,.17),transparent 66%);}
-.hero-photo--fallback b:nth-child(3){width:78vw;height:78vw;left:16vw;top:45vh;background:radial-gradient(circle,rgba(100,160,220,.11),transparent 62%);}
-
-/* ---------- PAGE GRID ---------- */
-.page{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh;}
-/* ---------- HEADER ---------- */
-.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  padding:var(--header-y) var(--header-x) 10px;z-index:50;position:relative;}
-.logo{display:inline-flex;align-items:center;gap:9px;justify-self:start;font-size:var(--logo);
-  font-weight:600;letter-spacing:-.03em;color:#fff;}
-.logo svg{width:var(--logo-mark);height:var(--logo-mark);}
-.logo-suffix{font-weight:400;}
-
-#site-nav{display:flex;align-items:center;gap:8px;justify-self:center;}
-.nav-pill{height:var(--nav-h);padding:0 18px;border-radius:7px;overflow:hidden;position:relative;
-  display:inline-flex;align-items:center;
-  border:1px solid rgba(198,198,198,.55);
-  background:linear-gradient(105deg,#050505 0%,#2a2a2a 48%,#4a4a4a 100%);
-  color:#f3f3f3;font-size:var(--nav);font-weight:400;letter-spacing:-.01em;white-space:nowrap;
-  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;}
-.nav-pill::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);
-  transform:translateX(-120%);transition:none;pointer-events:none;}
-.nav-pill:hover{border-color:rgba(235,235,235,.9);
-  background:linear-gradient(105deg,#111 0%,#3a3a3a 45%,#6a6a6a 100%);
-  box-shadow:0 0 18px rgba(200,210,230,.18);}
-.nav-pill:hover::before{transform:translateX(120%);transition:transform .6s ease;}
-
-.header-cta{justify-self:end;}
-.vs-burger{display:none;}
-
-/* ---------- BUTTONS ---------- */
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;
-  justify-content:center;height:var(--btn-h);padding:0 16px;border-radius:6px;font-size:var(--btn);
-  font-weight:500;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;border:1px solid transparent;
-  transition:background .35s,border-color .35s,box-shadow .35s,color .35s,filter .35s;}
-.btn::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.45) 48%,transparent 76%);
-  transform:translateX(-130%);pointer-events:none;}
-.btn:hover::after{transform:translateX(130%);transition:transform .65s ease;}
-
-.btn-solid{background:linear-gradient(180deg,#ffffff 0%,#e7e7e7 48%,#cfcfcf 100%);
-  color:#111;border:1px solid #fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.95);}
-.btn-solid:hover{background:linear-gradient(180deg,#fff 0%,#f3f6ff 42%,#d5def2 100%);border-color:#f2f6ff;
-  box-shadow:inset 0 1px 0 #fff,0 0 22px rgba(186,208,255,.35),0 8px 18px rgba(255,255,255,.12);}
-
-.btn-ghost{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.5) 46%,rgba(150,170,200,.1));
-  color:#fff;border:1px solid rgba(198,198,198,.55);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
-.btn-ghost:hover{border-color:rgba(220,230,255,.8);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px rgba(170,200,255,.28);}
-/* ---------- HERO ---------- */
-.hero{display:flex;align-items:flex-end;justify-content:center;padding:8px 24px var(--hero-gap);min-height:0;}
-.hero-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
-  text-align:center;max-width:var(--copy-max);width:100%;}
-.badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:9px 15px;border-radius:5px;
-  background:linear-gradient(90deg,#7d7d7d 0%,#2a2a2a 52%,#0a0a0a 100%);
-  color:#f2f2f2;font-size:var(--badge);font-weight:400;letter-spacing:-.01em;}
-.badge svg{width:18px;height:20px;filter:drop-shadow(0 0 3px rgba(255,255,255,.45));}
-h1{font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-weight:500;font-size:var(--h1);letter-spacing:-.045em;line-height:1.12;color:#fff;}
-.headline-line{display:block;overflow:hidden;padding:.06em .15em .14em;}
-h1 em{font-family:"Instrument Serif","Times New Roman",Times,serif;font-style:italic;font-weight:400;
-  font-size:1.08em;letter-spacing:-.03em;color:#A8B7CF;}
-.lede{max-width:var(--lede-max);margin-top:18px;color:#C6CEDC;font-size:var(--lede);font-weight:400;
-  line-height:1.55;letter-spacing:-.015em;}
-/* wider measure so the longer manifesto stays elegant */
-@media (min-width:901px){ .lede{max-width:600px;} }
-.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px;}
-.hero-actions .btn{height:var(--hero-btn-h);padding:0 18px;}
-
-/* ---------- STATS ---------- */
-.stats{display:flex;align-items:center;justify-content:space-between;gap:24px;
-  padding:0 var(--stats-x) max(var(--stats-y), env(safe-area-inset-bottom));color:#d8d8d8;}
-.stat{display:inline-flex;align-items:center;gap:14px;font-size:var(--stat-size);
-  letter-spacing:-.015em;white-space:nowrap;}
-.stat svg{width:20px;height:20px;flex-shrink:0;}
-.stat-icon-wide{width:38px;height:21px;}
-
-/* ---------- ENTRANCE MOTION ---------- */
-.appear{opacity:1;animation-duration:1.05s;animation-fill-mode:both;
-  animation-timing-function:cubic-bezier(.16,1,.3,1);animation-delay:var(--d,.08s);}
-.appear--scale{animation-name:in-scale;}
-.appear--soft{animation-name:in-soft;}
-.appear--mask{animation-name:in-mask;}
-.appear--pop{animation-name:in-pop;}
-.appear--btn{animation-name:in-btn;}
-.appear--side{animation-name:in-side;}
-.appear--stat{animation-name:in-stat;}
-.appear.is-in{animation:none;}
-.lede.appear--soft{animation-duration:1.25s;}
-@keyframes in-scale{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
-@keyframes in-soft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes in-mask{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
-@keyframes in-pop{0%{transform:scale(.9)}70%{transform:scale(1.03)}100%{transform:scale(1)}}
-@keyframes in-btn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes in-side{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
-@keyframes in-stat{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-@keyframes in-star{0%{transform:scale(.2) rotate(-50deg);opacity:0}65%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:none;opacity:1}}
-@keyframes in-em{from{opacity:.35;filter:blur(4px)}to{opacity:1;filter:none}}
-.badge svg{animation:in-star .9s cubic-bezier(.16,1,.3,1) .28s both;}
-h1 em{animation:in-em 1.2s cubic-bezier(.16,1,.3,1) .72s both;}
-.appear.is-in,.hero-photo.is-in{animation:none;opacity:1;transform:none;clip-path:none;filter:none;}
-.hero-photo{animation:in-soft 1.05s cubic-bezier(.16,1,.3,1) .1s both;}
-/* ---------- RESPONSIVE ---------- */
-@media (min-width:1600px){
-  :root{--logo:17px;--logo-mark:24px;--nav:15px;--nav-h:44px;--btn:15px;--btn-h:44px;--hero-btn-h:48px;
-    --h1:64px;--lede:18px;--badge:13.5px;--stat-size:15px;--header-y:28px;--header-x:64px;
-    --stats-x:96px;--stats-y:44px;--copy-max:980px;--lede-max:540px;}
-  .nav-pill{padding:0 20px;}
-}
-@media (min-width:1920px){
-  :root{--logo:18px;--logo-mark:26px;--nav:16px;--nav-h:48px;--btn:16px;--btn-h:48px;--hero-btn-h:52px;
-    --h1:76px;--lede:20px;--badge:14.5px;--stat-size:16px;--header-y:32px;--header-x:80px;
-    --stats-x:120px;--stats-y:52px;--copy-max:1120px;--lede-max:620px;}
-  #site-nav{gap:10px;}
-  .btn{padding:0 22px;}
-}
-@media (min-width:2560px){
-  :root{--h1:88px;--lede:22px;--header-x:120px;--stats-x:160px;--copy-max:1280px;--lede-max:680px;}
-}
-@media (min-width:1280px) and (max-width:1599px){
-  :root{--h1:54px;--lede:16px;--header-x:48px;--stats-x:80px;}
-}
-@media (min-width:901px) and (max-width:1279px){
-  :root{--logo:15px;--nav:13px;--nav-h:36px;--btn:13px;--btn-h:38px;--hero-btn-h:40px;--h1:42px;
-    --lede:15px;--badge:12px;--stat-size:12.5px;--header-y:16px;--header-x:28px;
-    --stats-x:36px;--stats-y:28px;--hero-gap:64px;--copy-max:760px;--lede-max:440px;}
-  .nav-pill{padding:0 14px;}
-}
-@media (min-width:901px) and (max-height:850px){
-  :root{--header-y:14px;--stats-y:24px;--hero-gap:48px;}
-  h1{font-size:40px;}
-  .badge{margin-bottom:12px;}
-  .lede{margin-top:12px;}
-  .hero-actions{margin-top:16px;}
-}
-@media (min-width:901px) and (max-height:720px){
-  :root{--hero-gap:32px;--stats-y:18px;--nav-h:30px;--btn-h:34px;--hero-btn-h:36px;}
-  h1{font-size:34px;}
-  .lede{font-size:14px;}
-  .badge{margin-bottom:8px;}
-}
-/* Desktop lock: one frame, no scroll */
-@media (min-width:901px){
-  html, body { height:100%; overflow:hidden; }
-  .page{height:100vh;height:100dvh;overflow:hidden;}
-}
-/* ---------- PHONE ---------- */
-@media (max-width:900px){
-  html, body { height:auto; overflow-y:auto; overflow-x:hidden; }
-  :root{--logo:16px;--btn:15px;--btn-h:46px;--hero-btn-h:48px;--h1:36px;--lede:16.5px;
-    --badge:13.5px;--stat-size:15px;--header-y:16px;--header-x:18px;--stats-x:20px;--stats-y:28px;}
-  .page{min-height:100vh;overflow:visible;}
-  .header{grid-template-columns:1fr auto auto;gap:8px;
-    padding-top:max(var(--header-y), env(safe-area-inset-top));}
-  .logo,#lang-vs,.vs-burger{z-index:80;}
-  .header-cta{display:none;}
-  #site-nav{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;
-    justify-content:center;gap:12px;background:transparent;padding:96px 22px 32px;
-    padding-top:max(96px, calc(env(safe-area-inset-top) + 88px));}
-  body.menu-open #site-nav{display:flex;}
-  .nav-pill{width:100%;height:56px;font-size:19px;border-radius:10px;justify-content:center;
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    background:linear-gradient(105deg,rgba(5,5,5,.85) 0%,rgba(42,42,42,.85) 48%,rgba(74,74,74,.85) 100%);}
-  .menu-backdrop{position:fixed;inset:0;z-index:40;background:rgba(8,8,8,.42);
-    opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;}
-  body.menu-open .menu-backdrop{opacity:1;visibility:hidden visible;backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);}
-  .menu-backdrop.on{opacity:1;visibility:visible;}
-  body.menu-open{overflow:hidden;}
-  .vs-burger{display:grid;place-items:center;width:42px;height:42px;border-radius:6px;
-    border:1px solid var(--border);background:rgba(8,8,8,.55);cursor:pointer;gap:0;}
-  .vs-burger span{grid-row:2 / span 3;display:block;width:16px;height:1.5px;margin:5px 0;border-radius:1px;
-    background:#fff;transition:transform .25s,opacity .2s;}
-  .vs-burger:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.05);}
-  body.menu-open .vs-burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-  body.menu-open .vs-burger span:nth-child(2){opacity:0;}
-  body.menu-open .vs-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-  .hero{padding:20px 20px calc(var(--stats-y) * 6 + 40px);}
-  .hero-copy{max-width:100%;}
-  .badge{margin-bottom:16px;}
-  .lede{margin-top:14px;}
-  .hero-actions{margin-top:20px;}
-  .stats{flex-direction:column;justify-content:center;text-align:center;gap:16px;}
-  .stat{white-space:normal;}
-}
-@media (max-width:560px){
-  :root{--h1:34px;--lede:16px;--header-x:16px;}
-  .hero-actions{flex-direction:column;width:100%;}
-  .hero-actions .btn{width:100%;}
-}
-
-/* ---------- REDUCED MOTION ---------- */
-@media (prefers-reduced-motion: reduce){
-  *, *::before, *::after{transition:none !important;animation:none !important;}
-  .appear,.hero-photo,h1 em,.badge svg{opacity:1 !important;transform:none !important;
-    clip-path:none !important;filter:none !important;}
-}
-</style>
-</head>
-<body style="background:#000;color:#fff">
-
-<div class="grain" aria-hidden="true"></div>
-
-<div class="hero-photo">
-  <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4"
-    autoplay muted loop playsinline preload="auto"></video>
-</div>
-<div class="hero-photo--fallback" aria-hidden="true"><b></b><b></b><b></b></div>
-
-<div class="page">
-  <div class="menu-backdrop" id="menu-backdrop"></div>
-
-  <header class="header">
-    <a href="#top" class="logo appear appear--scale" style="--d:.08s" aria-label="Ahmet Çolak">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-30 12 12)">
-        <circle cx="7.3" cy="3.2" r="1.45"/><rect x="5.5" y="4.7" width="3.6" height="14.6" rx="1.8"/>
-        <rect x="14.9" y="4.7" width="3.6" height="14.6" rx="1.8"/><circle cx="16.7" cy="20.8" r="1.45"/>
-      </g></svg>
-      Ahmet&nbsp;<span class="logo-suffix">Çolak</span>
-    </a>
-
-    <nav id="site-nav" aria-label="Primary">
-      <a class="nav-pill appear appear--scale" style="--d:.16s" href="about.html" data-i18n="nav-about">Hakkımda</a>
-      <a class="nav-pill appear appear--soft" style="--d:.28s" href="courses.html" data-i18n="nav-courses">Akademik</a>
-      <a class="nav-pill appear appear--scale" style="--d:.40s" href="projects.html" data-i18n="nav-projects">Projeler</a>
-      <a class="nav-pill appear appear--soft" style="--d:.52s" href="contact.html" data-i18n="nav-contact">İletişim</a>
-    </nav>
-
-    <div style="display:flex;gap:10px;justify-self:end;align-items:center;">
-      <a class="btn btn-solid header-cta appear appear--scale" style="--d:.34s" href="assets/cv/Ahmet_Colak_CV.pdf" target="_blank" rel="noopener" data-i18n="nav-cv">CV İndir</a>
-      <button class="btn btn-ghost appear appear--scale" style="--d:.34s;padding:0 12px;" id="lang-toggle" data-lang="tr">🇬🇧 EN</button>
-      <button class="vs-burger appear appear--scale" style="--d:.34s" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü Aç">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <main class="hero" id="top">
-    <div class="hero-copy">
-      <div class="badge appear appear--pop" style="--d:.22s">
-        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>
-        AI Research · Çizge Teorisi · Algoritma Tasarımı
-      </div>
-      <h1>
-        <span class="headline-line appear appear--mask" style="--d:.42s">Görünmez bağları ve yapısal</span>
-        <span class="headline-line appear appear--mask" style="--d:.62s"><em>algoritmalarla</em> haritalamak.</span>
-      </h1>
-      <p class="lede appear appear--soft" style="--d:.82s">
-        Ege Üniversitesi'nde doktora araştırmacısıyım. Günümüzün anlaşılır olmayan "kara kutu" yapay zeka
-        yaklaşımlarının aksine; karmaşık sistemleri ayakta tutan matematiksel iskeleti gün yüzüne çıkarmaya
-        odaklanıyorum. Veriler arasındaki görünmez ilişkileri ve ağ dinamiklerini; rastgelelikten uzak,
-        deterministik ve spektral kurama dayalı şeffaf algoritmalarla çözümlüyorum. Amacım salt istatistiksel
-        bir tahmin üretmek değil, problemin ardındaki topolojik gerçeği anlaşılır bir biçimde ortaya koymak.
-      </p>
-      <div class="hero-actions">
-        <a href="projects.html" class="btn btn-solid appear appear--btn" style="--d:.96s" data-i18n="hero-projects-btn">Projeleri Gör</a>
-        <a href="contact.html" class="btn btn-ghost appear appear--side" style="--d:1.10s" data-i18n="nav-contact">İletişim</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="stats">
-    <div class="stat appear appear--stat" style="--d:1.12s">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <defs><linearGradient id="pg1" x1="3" y1="2" x2="14" y2="22">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset="1" stop-color="#3a3a3a" stop-opacity=".62"/></linearGradient>
-          <linearGradient id="pg2" x1="13" y1="2" x2="24" y2="22">
-          <stop offset="0" stop-color="#3a3a3a" stop-opacity=".38"/><stop offset="1" stop-color="#ffffff" stop-opacity=".62"/></linearGradient></defs>
-        <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pg1)"/>
-        <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pg2)"/>
-        <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a"/>
-      </svg>
-      MSc GNO 4.00 · BSc 2.96 · PhD 3.75
-    </div>
-    <div class="stat appear appear--stat" style="--d:1.28s">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff"/>
-        <path d="M12 7.1v7.4M8.15 12.35L12 16.2l3.85-3.85" stroke="#111" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      0.83 F1-Score · Arazi sınırı tespiti
-    </div>
-    <div class="stat appear appear--stat" style="--d:1.44s">
-      <svg viewBox="0 0 40 22" fill="none" aria-hidden="true" class="stat-icon-wide">
-        <circle cx="10.2" cy="11" r="9.2" fill="#2b2b2b"/>
-        <ellipse cx="10.2" cy="12.1" rx="4.15" ry="3.7" fill="#f4f4f4"/>
-        <path d="M6.9 9.5l-.9-2.2M13.5 9.5l.9-2.2" stroke="#f4f4f4" stroke-width="1.1"/>
-        <circle cx="8.9" cy="11.9" r=".7" fill="#1a1a1a"/><circle cx="11.5" cy="11.9" r=".7" fill="#1a1a1a"/>
-        <circle cx="20.2" cy="11" r="9.2" fill="#ffffff"/>
-        <circle cx="17.6" cy="9.8" r="1.7" fill="#111"/><circle cx="22.8" cy="9.8" r="1.7" fill="#111"/>
-        <ellipse cx="20.2" cy="13.2" rx="1.3" ry=".9" fill="#111"/>
-        <path d="M18.4 15.4q1.8 1.4 3.6 0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="30.2" cy="11" r="9.2" fill="#f26b1d"/>
-        <text x="30.2" y="15.1" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" text-anchor="middle" fill="#fff">e</text>
-      </svg>
-      10+ teknik sertifika · 3 üniversite
-    </div>
-  </footer>
-</div>
+<!-- Resolve theme + language BEFORE first paint (no flash) -->
 <script>
 (function () {
-  "use strict";
-
-  /* --- Video fallback: if the video cannot load, show ambient blobs --- */
-  var vid = document.querySelector(".hero-photo video");
-  var showFallback = function () { document.body.classList.add("no-video"); };
-  if (!vid) { showFallback(); }
-  else {
-    vid.addEventListener("error", showFallback);
-    setTimeout(function () {
-      if (!(vid.readyState >= 2 || !vid.paused)) showFallback();
-    }, 4000);
-    /* if it actually renders, ensure class is removed */
-    vid.addEventListener("loadeddata", function () {
-      document.body.classList.remove("no-video");
-    });
-  }
-
-  /* --- Entrance animations: mark each with .is-in when done --- */
-  document.querySelectorAll(".appear").forEach(function (el) {
-    el.addEventListener("animationend", function () { el.classList.add("is-in"); }, { once: true });
-  });
-
-  /* Fallback: if animations never ran, force everything visible */
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      var running = document.getAnimations
-        ? document.getAnimations().some(function (a) {
-            return a.playState === "running" || a.playState === "finished";
-          })
-        : true;
-      if (!running) {
-        document.querySelectorAll(".appear").forEach(function (el) { el.classList.add("is-in"); });
-        var hp = document.querySelector(".hero-photo");
-        if (hp) hp.classList.add("is-in");
-      }
-    });
-  });
-
-  /* --- Mobile menu --- */
-  var burger = document.querySelector(".vs-burger");
-  var backdrop = document.getElementById("menu-backdrop");
-  var nav = document.getElementById("site-nav");
-
-  function setMenu(open) {
-    document.body.classList.toggle("menu-open", open);
-    backdrop.classList.toggle("on", open);
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Menüyü Kapat" : "Menüyü Aç");
-  }
-  if (burger && backdrop && nav) {
-    burger.addEventListener("click", function () {
-      setMenu(!document.body.classList.contains("menu-open"));
-    });
-    backdrop.addEventListener("click", function () { setMenu(false); });
-    nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () { setMenu(false); });
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
-    });
-    window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) {
-      if (e.matches) setMenu(false);
-    });
-  }
+  var d = document.documentElement, ls;
+  try { ls = window.localStorage; } catch (e) { ls = null; }
+  var theme = (ls && ls.getItem('theme')) || 'dark';
+  d.setAttribute('data-theme', theme);
+  var q = (location.search.match(/[?&]lang=(en|tr)/) || [])[1];
+  var lang = q || (ls && ls.getItem('lang')) || ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+  d.setAttribute('lang', lang);
+  d.classList.add('js');
+  if (lang === 'tr') { d.classList.add('i18n-wait'); setTimeout(function () { d.classList.remove('i18n-wait'); }, 2500); }
 })();
 </script>
-<script src="assets/js/site.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- ============ SVG sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 8v6"/></g></symbol>
+    <symbol id="i-orcid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.6 10.2v6M8.6 7.6v.01M11.6 10.2v6h1.9a3 3 0 0 0 0-6h-1.9z"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817-5.97 6.817H1.675l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ Background layers ============ -->
+<div id="bg3d" class="bg3d" aria-hidden="true"></div>
+<div class="bg-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-veil" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="Ahmet Çolak">
+      <svg viewBox="-3.6 -3.6 7.2 7.2" aria-hidden="true"><path class="brand-knot" d="M0 0" fill="none" stroke="currentColor" stroke-width=".42" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Ahmet <b>Çolak</b></span>
+    </a>
+
+    <nav id="site-nav" class="nav" aria-label="Primary" data-i18n-attr="aria-label:a11y.nav">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#publications" data-i18n="nav.publications">Publications</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#teaching" data-i18n="nav.teaching">Teaching</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="nav-cv" data-cv href="assets/cv/ahmet-colak-cv.pdf" download>
+        <svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.cv">Download CV</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="header-socials" data-socials="header"></span>
+      <div class="seg" role="group" aria-label="Language" data-i18n-attr="aria-label:ui.language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light / dark theme" data-i18n-attr="aria-label:ui.theme">
+        <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm cv-btn" data-cv href="assets/cv/ahmet-colak-cv.pdf" download>
+        <svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.cv">Download CV</span>
+      </a>
+      <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu" data-i18n-attr="aria-label:ui.menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Chamber Navigation Rail (desktop >= 1320px) ============ -->
+<nav class="chamber-rail" aria-label="Exhibition chambers" data-i18n-attr="aria-label:a11y.chambers">
+  <span class="chamber-spine" aria-hidden="true"><i></i></span>
+  <a class="chamber-pip active" href="#home" data-chamber="home" aria-current="location">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">00</span><span class="pip-name" data-i18n="rail.topology">TOPOLOGY</span></span>
+  </a>
+  <a class="chamber-pip" href="#about" data-chamber="about">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">01</span><span class="pip-name" data-i18n="rail.profile">PROFILE</span></span>
+  </a>
+  <a class="chamber-pip" href="#research" data-chamber="research">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">02</span><span class="pip-name" data-i18n="rail.research">RESEARCH</span></span>
+  </a>
+  <a class="chamber-pip" href="#publications" data-chamber="publications">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">03</span><span class="pip-name" data-i18n="rail.index">INDEX</span></span>
+  </a>
+  <a class="chamber-pip" href="#projects" data-chamber="projects">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">04</span><span class="pip-name" data-i18n="rail.code">CODE</span></span>
+  </a>
+  <a class="chamber-pip" href="#teaching" data-chamber="teaching">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">05</span><span class="pip-name" data-i18n="rail.teaching">TEACHING</span></span>
+  </a>
+  <a class="chamber-pip" href="#contact" data-chamber="contact">
+    <span class="pip-tick" aria-hidden="true"></span>
+    <span class="pip-dot" aria-hidden="true"></span>
+    <span class="pip-code"><span class="pip-idx">06</span><span class="pip-name" data-i18n="rail.contact">CONTACT</span></span>
+  </a>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero" data-station="0">
+  <div class="container hero-inner">
+    <p class="eyebrow reveal mask-line" style="--i:0"><span class="mask-inner"><span class="pulse-dot"></span><span class="idx">00</span><span data-i18n="hero.eyebrow">Ege University · International Computer Institute</span></span></p>
+    <h1 class="hero-name reveal mask-line" style="--i:1"><span class="mask-inner">Ahmet <span class="grad">Çolak</span></span></h1>
+    <p class="hero-role reveal mask-line" style="--i:2"><span class="mask-inner" data-i18n="hero.role">PhD Candidate in Information Technology</span></p>
+    <p class="hero-focus reveal mask-line" style="--i:3"><span class="mask-inner" data-i18n="hero.focus">Focusing on geometric deep learning, graph neural networks and spectral graph theory — developing mathematically grounded, interpretable AI algorithms.</span></p>
+
+    <ul class="hero-chips reveal" style="--i:4">
+      <li><i class="dot dot-cyan"></i><span data-i18n="hero.chip1">Geometric deep learning</span></li>
+      <li><i class="dot dot-violet"></i><span data-i18n="hero.chip2">Graph neural networks</span></li>
+      <li><i class="dot dot-green"></i><span data-i18n="hero.chip3">Spectral graph theory</span></li>
+    </ul>
+
+    <div class="hero-cta reveal" style="--i:5">
+      <a class="btn btn-primary" href="#research"><span data-i18n="cta.research">Research</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-glass" href="#publications"><span data-i18n="cta.publications">Publications</span></a>
+      <a class="btn btn-glass" data-cv href="assets/cv/ahmet-colak-cv.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.cv">Download CV</span></a>
+    </div>
+
+    <div class="hero-socials reveal" style="--i:6" data-socials="hero">
+      <a class="social" href="https://github.com/ahmetcolak251113" target="_blank" rel="me noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <a class="social" href="https://linkedin.com/in/ahmetc0lak" target="_blank" rel="me noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
+      <a class="social" href="mailto:ahmetcolakofficial@hotmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="contact.email">Email</span></a>
+    </div>
+
+    <dl class="stats glass reveal" style="--i:7">
+      <div class="stat"><dt data-i18n="stat.msc">MSc GPA</dt><dd><span data-count="4.00" data-decimals="2">4.00</span></dd></div>
+      <div class="stat"><dt data-i18n="stat.phd">PhD GPA</dt><dd><span data-count="3.75" data-decimals="2">3.75</span></dd></div>
+      <div class="stat"><dt data-i18n="stat.certs">Certificates</dt><dd><span data-count="10" data-decimals="0">10</span>+</dd></div>
+    </dl>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll" data-i18n-attr="aria-label:ui.scroll"><i></i></a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section" data-station="0.45">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow mono"><span class="idx">01</span><span data-i18n="about.eyebrow">About</span></p>
+      <h2 data-i18n="about.title">A mathematician's route into deep learning</h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p data-i18n="about.p1">I am a PhD candidate in Information Technology at Ege University's International Computer Institute and a data scientist. Shaped by a mathematics-based computer science master's, I ground the analysis of complex systems in strong mathematical foundations and graph theory.</p>
+        <p data-i18n="about.p2">My work centres on geometric deep learning, graph neural networks (architectures such as GCN, GIN and EGNN) and spectral graph theory. Instead of black-box models I prefer solutions whose topological decisions I can explain — supported by concepts like restrained disjunctive domination (RDD) and spectral-gap analysis.</p>
+        <p data-i18n="about.p3">I enjoy optimising the time and memory complexity of algorithms while pairing the rigour of theoretical mathematics with the innovation of modern deep learning.</p>
+        <h3 class="mini-title" data-i18n="about.interests">Research interests</h3>
+        <ul class="chips" id="interests"></ul>
+      </div>
+
+      <aside class="profile-card reveal" style="--i:2">
+        <div class="avatar"><img src="assets/images/profile.svg" width="640" height="800" alt="Portrait of Ahmet Çolak" data-i18n-attr="alt:about.photoAlt" loading="lazy" decoding="async" /></div>
+        <h3>Ahmet Çolak</h3>
+        <p class="muted" data-i18n="hero.role">PhD Candidate in Information Technology</p>
+        <p class="loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="about.location">Ege University · İzmir, Türkiye</span></p>
+      </aside>
+    </div>
+
+    <div class="grid grid-2 about-lists">
+      <div class="glass card about-panel reveal">
+        <h3 class="card-title" data-i18n="about.education">Education</h3>
+        <ol class="timeline" id="education"></ol>
+      </div>
+      <div class="stack">
+        <div class="glass card about-panel reveal" style="--i:1">
+          <h3 class="card-title" data-i18n="about.experience">Experience</h3>
+          <ol class="timeline" id="experience"></ol>
+        </div>
+        <div class="glass card about-panel toolbox-panel reveal" style="--i:2">
+          <h3 class="card-title" data-i18n="about.skills">Technical toolbox</h3>
+          <div id="skills"></div>
+        </div>
+      </div>
+    </div>
+
+    <details class="glass card certs reveal" id="certs">
+      <summary>
+        <span class="card-title" data-i18n="about.certs">Certificates</span>
+        <span class="count mono" id="certs-count"></span>
+        <svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
+      <div class="cert-grid" id="certs-grid"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research" class="section" data-station="1">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow mono"><span class="idx">02</span><span data-i18n="research.eyebrow">Research</span></p>
+      <h2 data-i18n="research.title">Research domains &amp; published reports</h2>
+    </header>
+
+    <div class="pillars glass reveal">
+      <article class="pillar" data-accent="cyan">
+        <svg class="pillar-icon" data-icon="spectrum" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+        <h3 data-i18n="pillar.knots.title">Spectral &amp; graph theory</h3>
+        <p data-i18n="pillar.knots.text">Algebraic invariants, domination bounds and structural decomposition for complex networks.</p>
+      </article>
+      <article class="pillar" data-accent="violet">
+        <svg class="pillar-icon" data-icon="graph" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+        <h3 data-i18n="pillar.proteins.title">Geometric deep learning</h3>
+        <p data-i18n="pillar.proteins.text">Representation learning on non-Euclidean domains, manifolds and structured graphs.</p>
+      </article>
+      <article class="pillar" data-accent="green">
+        <svg class="pillar-icon" data-icon="domination" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+        <h3 data-i18n="pillar.gnn.title">Algorithmic interpretability</h3>
+        <p data-i18n="pillar.gnn.text">Replacing black-box heuristics with deterministic, mathematically explainable mechanisms.</p>
+      </article>
+    </div>
+
+    <h3 class="mini-title reveal" data-i18n="research.projects">Reports &amp; thesis</h3>
+    <div class="grid grid-2" id="research-grid"></div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications" class="section" data-station="1.55">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow mono"><span class="idx">03</span><span data-i18n="pubs.eyebrow">Publications</span></p>
+      <h2 data-i18n="pubs.title">Theses, reports &amp; papers</h2>
+      <p class="lead" data-i18n="pubs.lead">Filter by type or search by title; every entry can be exported as BibTeX.</p>
+    </header>
+
+    <div class="pub-toolbar glass reveal">
+      <div class="filters" id="pub-filters" role="group" aria-label="Filter publications" data-i18n-attr="aria-label:pubs.filter"></div>
+      <label class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="pub-search" type="search" placeholder="Search title or keyword" data-i18n-attr="placeholder:pubs.search" autocomplete="off" />
+      </label>
+    </div>
+    <ol class="pub-list" id="pub-list"></ol>
+    <p class="muted empty" id="pub-empty" hidden data-i18n="pubs.empty">No publications match your filter.</p>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section" data-station="2">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow mono"><span class="idx">04</span><span data-i18n="projects.eyebrow">Projects &amp; code</span></p>
+      <h2 data-i18n="projects.title">Things I have built</h2>
+      <p class="lead" data-i18n="projects.lead">Applied work built with FastAPI, PyTorch and friends — from retrieval systems to constraint solvers.</p>
+    </header>
+    <div class="grid grid-2" id="projects-grid"></div>
+    <div class="center reveal">
+      <a class="btn btn-glass" href="https://github.com/ahmetcolak251113" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span data-i18n="projects.github">All repositories on GitHub</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEACHING ============ -->
+<section id="teaching" class="section" data-station="2">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow mono"><span class="idx">05</span><span data-i18n="teaching.eyebrow">Teaching &amp; coursework</span></p>
+      <h2 data-i18n="teaching.title">Learning in public, teaching what I learn</h2>
+    </header>
+    <div class="grid teaching-grid">
+      <div class="glass card teaching-note reveal">
+        <h3 class="card-title" data-i18n="teaching.now">Currently</h3>
+        <p id="teaching-current"></p>
+      </div>
+      <div class="glass card teaching-syllabus reveal" style="--i:1">
+        <h3 class="card-title" data-i18n="teaching.course">Graduate coursework</h3>
+        <div id="coursework"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section" data-station="2">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow mono"><span class="idx">06</span><span data-i18n="contact.eyebrow">Contact</span></p>
+      <h2 data-i18n="contact.title">Let's talk</h2>
+      <p class="lead" data-i18n="contact.lead">Write to me about a project, a collaboration idea — or just to say hello.</p>
+    </header>
+
+    <div class="grid grid-2 contact-grid">
+      <div class="contact-links reveal" data-socials="contact">
+        <a class="contact-link glass" href="mailto:ahmetcolakofficial@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b data-i18n="contact.email">Email</b><small>ahmetcolakofficial@hotmail.com</small></span></a>
+        <a class="contact-link glass" href="https://github.com/ahmetcolak251113" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span><b>GitHub</b><small>github.com/ahmetcolak251113</small></span></a>
+        <a class="contact-link glass" href="https://linkedin.com/in/ahmetc0lak" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span><b>LinkedIn</b><small>linkedin.com/in/ahmetc0lak</small></span></a>
+      </div>
+
+      <form id="contact-form" class="glass card form reveal" style="--i:1" novalidate>
+        <label><span data-i18n="form.name">Full name</span><input type="text" name="name" autocomplete="name" required /></label>
+        <label><span data-i18n="form.email">Email</span><input type="email" name="email" autocomplete="email" required /></label>
+        <label><span data-i18n="form.message">Message</span><textarea name="message" rows="5" required></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <div class="form-row">
+          <button class="btn btn-primary" type="submit"><span data-i18n="form.send">Send message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Ahmet Çolak · <span data-i18n="footer.rights">All rights reserved.</span></p>
+    <p class="mono muted"><span data-i18n="footer.updated">Last updated</span>: <time id="last-updated" datetime="2026-12-20">2026-12-20</time></p>
+    <p class="muted"><a href="#home" data-i18n="footer.top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<noscript><p class="noscript">This site uses JavaScript for its language switch, publication list and 3D background. Contact: ahmetcolakofficial@hotmail.com</p></noscript>
+
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "rdd-masking",
+    "accent": "cyan",
+    "icon": "graph",
+    "status": { "en": "Course report · 2026", "tr": "Ders raporu · 2026" },
+    "title": {
+      "en": "RDD-Based Topological Masking",
+      "tr": "RDD Tabanlı Topolojik Maskeleme"
+    },
+    "summary": {
+      "en": "A deterministic masking scheme built on Restrained Disjunctive Domination that counters oversmoothing in GNNs — 68% accuracy and stable convergence on heterophilic WebKB Texas.",
+      "tr": "GNN'lerde aşırı düzleştirmeyi Kısıtlı Ayrık Baskınlık ile önleyen deterministik maskeleme; heterofilik WebKB Texas üzerinde %68 doğruluk ve kararlı yakınsama."
+    },
+    "tags": ["RDD", "GNN", "Heterophily", "Oversmoothing"],
+    "links": [
+      {
+        "label": { "en": "Report (PDF)", "tr": "Rapor (PDF)" },
+        "href": "assets/documents/Ahmet_Colak_RDD_Topological_Masking.pdf"
+      }
+    ]
+  },
+  {
+    "id": "spectral-fusion",
+    "accent": "violet",
+    "icon": "spectrum",
+    "status": { "en": "Course report · 2026", "tr": "Ders raporu · 2026" },
+    "title": {
+      "en": "Algebraic Invariants × GNN Embeddings",
+      "tr": "Cebirsel Değişmezler × GNN Gömüleri"
+    },
+    "summary": {
+      "en": "A critical study of fusing normalized-Laplacian spectra with GNN encoders: broadcasting spectral vectors collapses to the majority class on heterophilic node tasks.",
+      "tr": "Normalize Laplacian spektrumlarının GNN kodlayıcılarıyla birleştirilmesinin eleştirel analizi: spektral vektörün yayınlanması heterofilik düğüm görevlerinde çoğunluk sınıfı çöküşüne yol açıyor."
+    },
+    "tags": ["Spectral graph theory", "Laplacian", "Hybrid fusion"],
+    "links": [
+      {
+        "label": { "en": "Report (PDF)", "tr": "Rapor (PDF)" },
+        "href": "assets/documents/Ahmet_Colak_Algebraic_Graph_Invariants_GNN_Fusion.pdf"
+      }
+    ]
+  },
+  {
+    "id": "msc-thesis",
+    "accent": "blue",
+    "icon": "domination",
+    "status": { "en": "MSc thesis · 2026", "tr": "Yüksek lisans tezi · 2026" },
+    "title": {
+      "en": "Restrained Disjunctive Domination",
+      "tr": "Kısıtlı Ayrık Baskınlık"
+    },
+    "summary": {
+      "en": "Exact formulas and bounds for the restrained disjunctive domination number on middle graphs, central graphs and hexagonal cactus chains, plus a brute-force algorithm.",
+      "tr": "Orta çizgeler, merkezi çizgeler ve altıgen kaktüs zincirleri için kısıtlı ayrık baskınlık sayısında kesin formüller ve sınırlar; ayrıca kaba kuvvet algoritması."
+    },
+    "tags": ["Graph theory", "Domination", "Algorithms"],
+    "links": [
+      {
+        "label": { "en": "Thesis (PDF)", "tr": "Tez (PDF)" },
+        "href": "assets/documents/Ahmet_Colak_MSc_Thesis.pdf"
+      }
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "title": { "en": "Google Project Management", "tr": "Google Proje Yönetimi" },
+    "issuer": "Coursera · Google",
+    "date": { "en": "Jun 2026", "tr": "Haz 2026" },
+    "detail": {
+      "en": "Professional certificate — 6 courses on initiating, planning, executing and agile project management.",
+      "tr": "Profesyonel sertifika — 6 kurs: proje başlatma, planlama, yürütme ve çevik proje yönetimi."
+    }
+  },
+  {
+    "title": { "en": "LLM & AI Certificate", "tr": "LLM ve Yapay Zekâ Sertifikası" },
+    "issuer": "Turk Student Community",
+    "date": { "en": "Mar 2026", "tr": "Mar 2026" },
+    "detail": {
+      "en": "100+ hour programme: Transformers, RAG, LangChain, RLHF, model compression and Docker/Streamlit deployment.",
+      "tr": "100+ saatlik program: Transformer mimarileri, RAG, LangChain, RLHF, model sıkıştırma ve Docker/Streamlit ile dağıtım."
+    }
+  },
+  {
+    "title": { "en": "AI & Machine Learning — Certificate of Achievement", "tr": "Yapay Zekâ ve Makine Öğrenmesi — Başarı Belgesi" },
+    "issuer": "YÖK · Data Analysis School",
+    "date": { "en": "2025–2026", "tr": "2025–2026" },
+    "detail": {
+      "en": "Module exam run with contributions from Marmara, METU, ITU and Boğaziçi universities.",
+      "tr": "Marmara, ODTÜ, İTÜ ve Boğaziçi Üniversitesi katkılarıyla düzenlenen modül sınavı."
+    }
+  },
+  {
+    "title": { "en": "Deep Learning Training", "tr": "Derin Öğrenme Eğitimi" },
+    "issuer": "Yapay Zeka ve Teknoloji Akademisi",
+    "date": { "en": "Jul 2026", "tr": "Tem 2026" }
+  },
+  {
+    "title": { "en": "Web Application Development", "tr": "Web Uygulamaları Geliştirme" },
+    "issuer": "Yapay Zeka ve Teknoloji Akademisi",
+    "date": { "en": "Feb 2026", "tr": "Şub 2026" }
+  },
+  {
+    "title": { "en": "HR for Entrepreneurs", "tr": "Girişimciler için İK" },
+    "issuer": "Yapay Zeka ve Teknoloji Akademisi",
+    "date": { "en": "Feb 2026", "tr": "Şub 2026" }
+  },
+  {
+    "title": { "en": "Finance for Entrepreneurs", "tr": "Girişimciler için Finans" },
+    "issuer": "Yapay Zeka ve Teknoloji Akademisi",
+    "date": { "en": "Feb 2026", "tr": "Şub 2026" }
+  },
+  {
+    "title": { "en": "Law for Entrepreneurs", "tr": "Girişimciler için Hukuk" },
+    "issuer": "Yapay Zeka ve Teknoloji Akademisi",
+    "date": { "en": "Feb 2026", "tr": "Şub 2026" }
+  },
+  {
+    "title": { "en": "Basic Entrepreneurship", "tr": "Temel Girişimcilik" },
+    "issuer": "Yapay Zeka ve Teknoloji Akademisi",
+    "date": { "en": "Feb 2026", "tr": "Şub 2026" }
+  },
+  {
+    "title": { "en": "IT Internship", "tr": "Bilgi Teknolojileri Stajı" },
+    "issuer": "Europäisches Bildungsinstitut · TNC Group",
+    "date": { "en": "", "tr": "" },
+    "detail": {
+      "en": "Applied Excel, Photoshop, AutoCAD techniques and Python coding.",
+      "tr": "Uygulamalı Excel, Photoshop, AutoCAD teknikleri ve Python kodlama."
+    }
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "interests": [
+    { "en": "Geometric deep learning", "tr": "Geometrik derin öğrenme" },
+    { "en": "Graph neural networks", "tr": "Çizge sinir ağları" },
+    { "en": "Spectral graph theory", "tr": "Spektral çizge teorisi" },
+    { "en": "Graph domination & topology", "tr": "Çizgede baskınlık ve topoloji" },
+    { "en": "Algorithm design", "tr": "Algoritma tasarımı" },
+    { "en": "Interpretable AI", "tr": "Yorumlanabilir yapay zekâ" }
+  ],
+  "education": [
+    {
+      "period": { "en": "Feb 2026 — present", "tr": "Şub 2026 — devam ediyor" },
+      "title": { "en": "PhD, Information Technology", "tr": "Doktora, Bilgi Teknolojileri" },
+      "place": {
+        "en": "Ege University, International Computer Institute · İzmir",
+        "tr": "Ege Üniversitesi, Uluslararası Bilgisayar Enstitüsü · İzmir"
+      },
+      "detail": { "en": "GPA 3.75", "tr": "GNO 3.75" }
+    },
+    {
+      "period": { "en": "Sep 2024 — Jan 2026", "tr": "Eyl 2024 — Oca 2026" },
+      "title": { "en": "MSc, Computer Science (thesis)", "tr": "Yüksek Lisans, Bilgisayar Bilimleri (tezli)" },
+      "place": {
+        "en": "Ege University, Graduate School of Natural and Applied Sciences · İzmir",
+        "tr": "Ege Üniversitesi, Fen Bilimleri Enstitüsü · İzmir"
+      },
+      "detail": {
+        "en": "GPA 4.00 · Thesis on restrained disjunctive domination — the foundation of the RDD topological-masking work.",
+        "tr": "GNO 4.00 · Kısıtlı ayrık baskınlık üzerine tez — RDD tabanlı topolojik maskeleme çalışmasının temeli."
+      }
+    },
+    {
+      "period": { "en": "Sep 2018 — Feb 2024", "tr": "Eyl 2018 — Şub 2024" },
+      "title": { "en": "BSc, Mathematics", "tr": "Lisans, Matematik" },
+      "place": {
+        "en": "İzmir Institute of Technology · İzmir",
+        "tr": "İzmir Yüksek Teknoloji Enstitüsü · İzmir"
+      },
+      "detail": { "en": "GPA 2.96 · 2 Dean's List certificates", "tr": "GNO 2.96 · 2 Onur Belgesi" }
+    }
+  ],
+  "experience": [
+    {
+      "period": { "en": "2025", "tr": "2025" },
+      "title": { "en": "Data Scientist — Andromedy Digital Solutions", "tr": "Veri Bilimci — Andromedy Digital Solutions" },
+      "place": { "en": "İzmir, Türkiye", "tr": "İzmir, Türkiye" },
+      "detail": {
+        "en": "Agricultural land boundary detection from satellite imagery (.tif) and GeoJSON using Random Forest and CNN models (F1-score 0.83).",
+        "tr": "Uydu görüntüleri (.tif) ve GeoJSON verisinden Random Forest ve CNN ile tarımsal arazi sınırı tespiti (F1-Score 0.83)."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "group": { "en": "Languages & tools", "tr": "Diller ve araçlar" },
+      "items": ["Python", "R", "MATLAB", "SQL", "LaTeX", "Docker", "WSL2"]
+    },
+    {
+      "group": { "en": "ML & data", "tr": "ML ve veri" },
+      "items": ["PyTorch Geometric", "GCN · GIN · EGNN", "FastAPI", "OR-Tools"]
+    },
+    {
+      "group": { "en": "Theory", "tr": "Teori" },
+      "items": [
+        { "en": "Spectral graph theory", "tr": "Spektral çizge teorisi" },
+        { "en": "Algorithm analysis", "tr": "Algoritma analizi" },
+        { "en": "High-performance computing", "tr": "Yüksek performanslı hesaplama" }
+      ]
+    }
+  ]
+}

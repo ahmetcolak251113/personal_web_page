@@ -1,0 +1,64 @@
+[
+  {
+    "id": "rag-search-engine",
+    "title": { "en": "RAG Search Engine", "tr": "RAG Arama Motoru" },
+    "description": {
+      "en": "Hybrid-ranked movie search (Weighted + RRF) that combines BM25/TF-IDF, semantic embeddings and CLIP multimodal retrieval.",
+      "tr": "BM25/TF-IDF, anlamsal arama ve CLIP çok kipli aramayı birleştiren hibrit sıralamalı (Weighted + RRF) film arama sistemi."
+    },
+    "impact": {
+      "en": "Directly applicable to customer support and document search.",
+      "tr": "Müşteri destek ve doküman aramaya doğrudan uygulanabilir."
+    },
+    "tags": ["RAG", "CLIP", "NLP", "Python"],
+    "links": [
+      { "type": "code", "href": "https://github.com/ahmetcolak251113/rag_search_engine" }
+    ]
+  },
+  {
+    "id": "domiplan",
+    "title": { "en": "DomiPlan — Timetabling Expert System", "tr": "DomiPlan — Ders Programlama Uzman Sistemi" },
+    "description": {
+      "en": "Multi-tenant FastAPI backend that optimises the NP-hard school timetabling problem with Google OR-Tools CP-SAT.",
+      "tr": "Google OR-Tools CP-SAT çözücüsü ile NP-zor okul ders programlama problemini optimize eden çok kiracılı FastAPI backend."
+    },
+    "impact": {
+      "en": "Automates days of manual scheduling.",
+      "tr": "Günler süren manuel programlamayı otomatikleştirir."
+    },
+    "tags": ["FastAPI", "SQLAlchemy", "OR-Tools"],
+    "status": { "en": "Demo coming soon", "tr": "Demo yakında" },
+    "links": []
+  },
+  {
+    "id": "land-boundary",
+    "title": { "en": "Agricultural Land Boundary Detection", "tr": "Tarımsal Arazi Sınırı Tespiti" },
+    "description": {
+      "en": "Boundary detection from satellite imagery (.tif) and GeoJSON with Random Forest and CNN models — F1-score 0.83.",
+      "tr": "Uydu görüntüleri (.tif) ve GeoJSON verisinden Random Forest ve CNN ile arazi sınırı tespiti — F1-Score 0.83."
+    },
+    "impact": {
+      "en": "Removes manual measurement from agricultural insurance and land inspection.",
+      "tr": "Tarım sigortası ve arazi denetiminde manuel ölçümü ortadan kaldırır."
+    },
+    "tags": ["CNN", "Random Forest", "GIS"],
+    "status": { "en": "Industry project", "tr": "Endüstri projesi" },
+    "links": []
+  },
+  {
+    "id": "kids-problem-solver",
+    "title": { "en": "Problem Solver for Kids", "tr": "Çocuklar için Problem Çözücü" },
+    "description": {
+      "en": "A web app that explains children's questions through storytelling.",
+      "tr": "Çocukların sorduğu sorulara hikâyeleştirerek anlatan web uygulaması."
+    },
+    "impact": {
+      "en": "Makes explanations easier for children.",
+      "tr": "Çocuklara daha kolay bir anlatım sağlar."
+    },
+    "tags": ["Streamlit", "Gemini", "LLM"],
+    "links": [
+      { "type": "demo", "href": "https://kidsproblem-tyd5uygkkkekcvybcrgfv2.streamlit.app" }
+    ]
+  }
+]

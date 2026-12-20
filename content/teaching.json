@@ -1,0 +1,28 @@
+{
+  "current": {
+    "en": "I am currently designing and training advanced AI and deep learning models, focusing on scalable architectures alongside preparing educational content in Artificial Intelligence and Data Science.",
+    "tr": "Şu anda ileri seviye yapay zekâ ve derin öğrenme modelleri tasarlıyor, eğitiyor ve ölçeklenebilir mimariler geliştiriyorum; bunun yanında yapay zekâ ile veri bilimi alanlarında eğitim içerikleri hazırlıyorum."
+  },
+  "coursework": [
+    {
+      "level": { "en": "Graduate (MSc)", "tr": "Yüksek lisans" },
+      "courses": [
+        "Graph Theory and Complex Networks I–II",
+        "Mathematical Analysis and Design of Algorithms I",
+        "Advanced Data Structures",
+        "Extremal Problems and Special Graphs",
+        "High-Performance Computing",
+        "Communication Networks and Vulnerability"
+      ]
+    },
+    {
+      "level": { "en": "Doctoral (PhD)", "tr": "Doktora" },
+      "courses": [
+        "Algebraic Graph Algorithms",
+        "Measurement Parameters in Graph Theory",
+        "Machine Learning",
+        "Algorithm Complexity Analysis"
+      ]
+    }
+  ]
+}

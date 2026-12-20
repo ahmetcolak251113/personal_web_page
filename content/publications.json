@@ -1,0 +1,68 @@
+[
+  {
+    "id": "msc-thesis-2026",
+    "type": "thesis",
+    "year": 2026,
+    "title": {
+      "en": "Vulnerability Analysis of Complex Systems Using Graph Theory: A Restrained Disjunctive Domination Approach",
+      "tr": "Çizge Teorisi ile Karmaşık Sistemlerin Zedelenebilirlik Analizi: Kısıtlı Ayrık Baskınlık Yaklaşımı"
+    },
+    "authors": ["Ahmet Çolak"],
+    "venue": {
+      "en": "MSc Thesis · Ege University, Graduate School of Natural and Applied Sciences",
+      "tr": "Yüksek Lisans Tezi · Ege Üniversitesi, Fen Bilimleri Enstitüsü"
+    },
+    "abstract": {
+      "en": "The restrained disjunctive domination number is studied on middle and central graphs and on hexagonal cactus chains. Exact formulas and bounds are obtained, and a brute-force algorithm for arbitrary graphs is provided.",
+      "tr": "Orta ve merkezi çizgeler ile altıgen kaktüs zincirleri üzerinde kısıtlı ayrık baskınlık sayısı incelenmiş; kesin formüller ve sınırlar elde edilmiştir. Ayrıca herhangi bir çizge için kaba kuvvet algoritması sunulmuştur."
+    },
+    "keywords": ["Graph theory", "Domination", "Hexagonal cactus", "Middle / central graphs"],
+    "links": {
+      "pdf": "assets/documents/Ahmet_Colak_MSc_Thesis.pdf"
+    }
+  },
+  {
+    "id": "rdd-topological-masking-2026",
+    "type": "report",
+    "year": 2026,
+    "title": {
+      "en": "RDD-Based Topological Masking",
+      "tr": "RDD Tabanlı Topolojik Maskeleme"
+    },
+    "authors": ["Ahmet Çolak"],
+    "venue": {
+      "en": "Graduate course report · Measurement Parameters in Graph Theory · Ege University",
+      "tr": "Lisansüstü ders raporu · Çizge Teorisinde Ölçüm Parametreleri · Ege Üniversitesi"
+    },
+    "abstract": {
+      "en": "A topological masking method that tackles oversmoothing in GNNs with deterministic Restrained Disjunctive Domination (RDD). It reaches 68% accuracy with stable convergence on heterophilic graphs (WebKB Texas) and is shown to be limited on homophilic graphs (ZINC12k).",
+      "tr": "GNN'lerde aşırı düzleştirme problemini deterministik Kısıtlı Ayrık Baskınlık (RDD) ile çözen topolojik maskeleme yöntemi. Heterofilik graflarda (WebKB Texas) %68 doğruluk ve kararlı yakınsama sağlanmış, homofilik graflarda (ZINC12k) sınırlı kaldığı gösterilmiştir."
+    },
+    "keywords": ["RDD", "GNN", "Heterophily", "Oversmoothing"],
+    "links": {
+      "pdf": "assets/documents/Ahmet_Colak_RDD_Topological_Masking.pdf"
+    }
+  },
+  {
+    "id": "algebraic-invariants-gnn-fusion-2026",
+    "type": "report",
+    "year": 2026,
+    "title": {
+      "en": "Hybrid Fusion of Algebraic Invariants and GNN Embeddings",
+      "tr": "Cebirsel Değişmezler ve GNN Gömülerinin Hibrit Füzyonu"
+    },
+    "authors": ["Ahmet Çolak"],
+    "venue": {
+      "en": "Graduate course report · Algebraic Graph Algorithms · Ege University",
+      "tr": "Lisansüstü ders raporu · Cebirsel Çizge Algoritmaları · Ege Üniversitesi"
+    },
+    "abstract": {
+      "en": "A critical analysis of hybrid fusion that combines GNN encoder embeddings with normalized Laplacian eigenvalues. It is shown mathematically and experimentally that broadcasting a spectral vector causes majority-class collapse in node-level heterophilic tasks and that hybrid fusion does not outperform GNN-only models.",
+      "tr": "GNN kodlayıcı gömüleri ile normalize Laplacian özdeğerlerini birleştiren hibrit füzyonun eleştirel analizi. Düğüm-düzeyi heterofilik görevlerde broadcast spektral vektörün çoğunluk sınıfı çöküşüne yol açtığı; hibrit füzyonun GNN-yalnız performansını aşamadığı matematiksel ve deneysel olarak gösterilmiştir."
+    },
+    "keywords": ["Spectral graph theory", "GNN", "Hybrid fusion", "Laplacian"],
+    "links": {
+      "pdf": "assets/documents/Ahmet_Colak_Algebraic_Graph_Invariants_GNN_Fusion.pdf"
+    }
+  }
+]
