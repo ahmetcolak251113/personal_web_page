@@ -18,6 +18,14 @@
       "detail": { "en": "GPA 3.75", "tr": "GNO 3.75" }
     },
     {
+      "period": { "en": "Oct 2026 — present", "tr": "Eki 2026 — devam ediyor" },
+      "title": { "en": "Associate Degree, AI-Assisted Coding", "tr": "Ön Lisans, Yapay Zekâ Destekli Kodlama" },
+      "place": {
+        "en": "Anadolu University · Türkiye",
+        "tr": "Anadolu Üniversitesi · Türkiye"
+      }
+    },
+    {
       "period": { "en": "Sep 2024 — Jan 2026", "tr": "Eyl 2024 — Oca 2026" },
       "title": { "en": "MSc, Computer Science (thesis)", "tr": "Yüksek Lisans, Bilgisayar Bilimleri (tezli)" },
       "place": {
