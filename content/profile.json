@@ -41,6 +41,15 @@
   ],
   "experience": [
     {
+      "period": { "en": "2026", "tr": "2026" },
+      "title": { "en": "AI Trainer — Global Bilişim Kariyer", "tr": "Yapay Zekâ Eğitmeni — Global Bilişim Kariyer" },
+      "place": { "en": "Ankara, Türkiye", "tr": "Ankara, Türkiye" },
+      "detail": {
+        "en": "Provided training to the General Directorate of State Airports Authority on data science, artificial intelligence, fundamental machine learning algorithms, LLMs, RAG, CNNs, computer vision, and object detection.",
+        "tr": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü'ne (DHMİ) veri bilimi, yapay zekâ, temel makine öğrenmesi algoritmaları, LLM'ler, RAG, CNN'ler, bilgisayarlı görü ve nesne tespiti konularında eğitim verdim."
+      }
+    },
+    {
       "period": { "en": "2025", "tr": "2025" },
       "title": { "en": "Data Scientist — Andromedy Digital Solutions", "tr": "Veri Bilimci — Andromedy Digital Solutions" },
       "place": { "en": "İzmir, Türkiye", "tr": "İzmir, Türkiye" },
