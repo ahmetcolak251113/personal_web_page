@@ -382,7 +382,7 @@ export function renderTeaching(t) {
   if (cur) cur.textContent = pick(t.current);
   $('#coursework')?.replaceChildren(
     ...(t.coursework || []).map((g) =>
-      h('div', { class: 'course-group' }, h('h4', { text: pick(g.level) }), h('ul', {}, g.courses.map((c) => h('li', { text: c }))))
+      h('div', { class: 'course-group' }, h('h4', { text: pick(g.level) }), h('ul', {}, g.courses.map((c) => h('li', { text: pick(c) }))))
     )
   );
 }

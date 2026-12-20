@@ -21,7 +21,11 @@
         "Algebraic Graph Algorithms",
         "Measurement Parameters in Graph Theory",
         "Machine Learning",
-        "Algorithm Complexity Analysis"
+        "Algorithm Complexity Analysis",
+        {
+          "en": "Advanced Computer Systems Architecture",
+          "tr": "İleri Bilgisayar Sistem Yapısı"
+        }
       ]
     }
   ]
