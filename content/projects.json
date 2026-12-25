@@ -34,8 +34,8 @@
     "id": "land-boundary",
     "title": { "en": "Agricultural Land Boundary Detection", "tr": "Tarımsal Arazi Sınırı Tespiti" },
     "description": {
-      "en": "Boundary detection from satellite imagery (.tif) and GeoJSON with Random Forest and CNN models — F1-score 0.83.",
-      "tr": "Uydu görüntüleri (.tif) ve GeoJSON verisinden Random Forest ve CNN ile arazi sınırı tespiti — F1-Score 0.83."
+      "en": "Boundary detection from satellite imagery (.tif) and GeoJSON using Random Forest and CNN models.",
+      "tr": "Uydu görüntüleri (.tif) ve GeoJSON verisinden Random Forest ve CNN modelleriyle tarımsal arazi sınırı tespiti."
     },
     "impact": {
       "en": "Removes manual measurement from agricultural insurance and land inspection.",

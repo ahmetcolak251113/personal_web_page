@@ -44,7 +44,6 @@ function initHeaderAndRail() {
   const navLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];
   const navMap = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
   const railLinks = [...document.querySelectorAll('.chamber-rail .chamber-pip')];
-  const railMap = new Map(railLinks.map((a) => [a.dataset.chamber, a]));
 
   const sectionIds = ['home', 'about', 'research', 'publications', 'projects', 'teaching', 'contact'];
   let offsets = [];
@@ -111,24 +110,36 @@ function initHeaderAndRail() {
   measure();
   update();
 
-  // mobile menu
+  // mobile menu with inert background & focus restore
   const burger = $('.burger');
-  const setMenu = (open) => {
+  const mainEl = $('#main');
+  const footerEl = $('.site-footer');
+  const setMenu = (open, restoreFocus = false) => {
+    const wasOpen = document.body.classList.contains('menu-open');
     document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
+    [mainEl, footerEl, rail].forEach((el) => el && (el.inert = open));
+    if (open && !wasOpen) {
+      document.querySelector('#site-nav a')?.focus();
+    } else if (!open && wasOpen && restoreFocus) {
+      burger.focus();
+    }
   };
   burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   document.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      setMenu(false, true);
+    }
+  });
   window.matchMedia('(min-width: 921px)').addEventListener('change', (e) => e.matches && setMenu(false));
-  void railMap;
 }
 
 // ------------------------------------------------------------------- theme
 function initTheme() {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
-  const sync = () => meta && meta.setAttribute('content', root.dataset.theme === 'light' ? '#f6f6f7' : '#000000');
+  const sync = () => meta && meta.setAttribute('content', root.dataset.theme === 'light' ? '#f4f4f2' : '#040405');
   sync();
   $('#theme-toggle').addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -169,24 +180,54 @@ function initCounters() {
   nodes.forEach((n) => io.observe(n));
 }
 
-// --------------------------------------------------------------- spotlight
+// ------------------------------------------------- pointer stage & spotlight
 function initSpotlight() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
+  const aura = $('.cursor-aura');
+  const interactiveSel = 'a, button, summary, input, textarea, .pcard, .rcard, .contact-link';
+  let tx = -200, ty = -200, cx = -200, cy = -200;
   let raf = 0;
+  let hoveredCard = null;
+  let cardRaf = 0;
+
+  const tick = () => {
+    raf = 0;
+    if (!aura || prefersReduced()) return;
+    cx += (tx - cx) * 0.22;
+    cy += (ty - cy) * 0.22;
+    aura.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    if (Math.hypot(tx - cx, ty - cy) > 0.25) raf = requestAnimationFrame(tick);
+  };
+
   document.addEventListener(
     'pointermove',
     (e) => {
-      const card = e.target.closest && e.target.closest('.glass');
-      if (!card || raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
+      tx = e.clientX;
+      ty = e.clientY;
+      if (aura && !prefersReduced()) {
+        if (cx < -100) { cx = tx; cy = ty; }
+        aura.classList.add('is-visible');
+        document.body.classList.toggle('is-hovering', !!(e.target.closest && e.target.closest(interactiveSel)));
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      hoveredCard = e.target.closest && e.target.closest('.glass');
+      if (hoveredCard && !cardRaf) {
+        cardRaf = requestAnimationFrame(() => {
+          cardRaf = 0;
+          if (!hoveredCard) return;
+          const r = hoveredCard.getBoundingClientRect();
+          hoveredCard.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          hoveredCard.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      }
     },
     { passive: true }
   );
+
+  document.documentElement.addEventListener('pointerleave', () => {
+    aura && aura.classList.remove('is-visible');
+    document.body.classList.remove('is-hovering');
+  });
 }
 
 // --------------------------------------------------------- magnetic buttons
@@ -224,22 +265,80 @@ function initMagnetic() {
   });
 }
 
+// -------------------------------------------------------------- copy email
+function initCopyEmail() {
+  const btn = $('#copy-email');
+  const feedback = $('#copy-email-status');
+  if (!btn || !feedback) return;
+  let timer = 0;
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email || 'ahmetcolakofficial@hotmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      feedback.textContent = tt('contact.copied', 'Email copied to clipboard!');
+    } catch (e) {
+      feedback.textContent = email;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => (feedback.textContent = ''), 2400);
+  });
+}
+
 // -------------------------------------------------------------------- form
 function initForm(getEndpoint) {
   const form = $('#contact-form');
   const status = $('#form-status');
-  if (!form) return;
+  const submit = $('#form-submit');
+  if (!form || !submit) return;
+
+  const fields = [
+    { input: $('#c-name'), err: $('#err-name'), check: (v) => v.trim().length > 0, msg: () => tt('form.errName', 'Please enter your full name.') },
+    { input: $('#c-email'), err: $('#err-email'), check: (v) => /^\S+@\S+\.\S+$/.test(v.trim()), msg: () => tt('form.errEmail', 'Please enter a valid email address (e.g. name@domain.com).') },
+    { input: $('#c-msg'), err: $('#err-msg'), check: (v) => v.trim().length > 0, msg: () => tt('form.errMsg', 'Please enter a short message.') },
+  ];
+
+  const clearFieldError = (f) => {
+    f.input?.removeAttribute('aria-invalid');
+    if (f.err) f.err.textContent = '';
+  };
+
+  fields.forEach((f) => f.input?.addEventListener('input', () => clearFieldError(f)));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submit.disabled) return;
     const data = Object.fromEntries(new FormData(form));
+    if (data._gotcha) return;
+
     status.className = 'form-status';
-    if (!data.name?.trim() || !/^\S+@\S+\.\S+$/.test(data.email || '') || !data.message?.trim()) {
-      status.textContent = tt('form.invalid', 'Please fill in all fields with a valid email.');
+    status.textContent = '';
+
+    let firstBad = null;
+    fields.forEach((f) => {
+      const val = f.input?.value || '';
+      if (!f.check(val)) {
+        f.input?.setAttribute('aria-invalid', 'true');
+        if (f.err) f.err.textContent = f.msg();
+        if (!firstBad) firstBad = f.input;
+      } else {
+        clearFieldError(f);
+      }
+    });
+
+    if (firstBad) {
+      status.textContent = tt('form.invalid', 'Please review the highlighted fields.');
       status.classList.add('err');
+      firstBad.focus();
       return;
     }
-    if (data._gotcha) return; // honeypot
+
+    const origLabel = submit.querySelector('span');
+    const origText = origLabel ? origLabel.textContent : '';
+    submit.disabled = true;
+    submit.setAttribute('aria-busy', 'true');
+    if (origLabel) origLabel.textContent = tt('form.sending', 'Sending…');
     status.textContent = tt('form.sending', 'Sending…');
+
     try {
       const res = await fetch(getEndpoint(), {
         method: 'POST',
@@ -250,9 +349,14 @@ function initForm(getEndpoint) {
       status.textContent = tt('form.ok', "Message sent — I'll get back to you soon.");
       status.classList.add('ok');
       form.reset();
+      fields.forEach(clearFieldError);
     } catch (err) {
       status.textContent = tt('form.err', 'Something went wrong. Please email me directly.');
       status.classList.add('err');
+    } finally {
+      submit.disabled = false;
+      submit.removeAttribute('aria-busy');
+      if (origLabel) origLabel.textContent = tt('form.send', origText || 'Send message');
     }
   });
 }
@@ -263,6 +367,7 @@ export function initUI({ getEndpoint }) {
   initCounters();
   initSpotlight();
   initMagnetic();
+  initCopyEmail();
   initForm(getEndpoint);
   observeReveals();
 }

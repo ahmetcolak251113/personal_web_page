@@ -1056,7 +1056,7 @@ ${FOG_EXP2_ALPHA_GLSL}
 uniform float uTime;
 uniform float uOpacity;
 uniform float uMorph;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying vec3 vNormal;
 varying vec3 vView;
@@ -1070,7 +1070,6 @@ void main() {
   vec3 V = normalize(vView);
   float ndv = max(dot(N, V), 0.0);
 
-  // Key, cool-fill, and grazing back-rim studio lights
   vec3 L1 = normalize(vec3(0.55, 0.78, 0.68));
   vec3 L2 = normalize(vec3(-0.65, -0.35, 0.45));
   vec3 L3 = normalize(vec3(-0.15, 0.45, -0.88));
@@ -1083,24 +1082,22 @@ void main() {
   float specSharp = pow(max(dot(N, H1), 0.0), 52.0);
   float specSoft  = pow(max(dot(N, H1), 0.0), 12.0);
 
-  // Monochrome frosted pearl-silver palette + subtle secondary-structure contrast
-  vec3 base = bioPalette(vU);
-  vec3 ssTint = mix(base * 0.76, base * 1.02, smoothstep(0.0, 1.0, vSS));
+  vec3 base = bioPalette(vU, uLight);
+  vec3 ssTint = mix(base * 0.78, base * 1.04, smoothstep(0.0, 1.0, vSS));
 
-  // Calm meditative N -> C backbone energy pulse (independent of scroll velocity)
   float wPhase = fract(vU - uTime * 0.038);
   float pulse = exp(-wPhase * 15.0) * smoothstep(0.0, 0.035, wPhase)
               + exp(-(1.0 - wPhase) * 32.0) * 0.50;
 
   float fres = pow(1.0 - ndv, 2.35);
   float bevel = smoothstep(0.55, 0.98, vEdge);
+  vec3 hiCol = mix(vec3(0.95, 0.98, 1.0), base * 0.85, uLight * 0.55);
 
-  vec3 solidCol = ssTint * (0.07 + wrapDiff * 0.68 + fillDiff * 0.85 + backRim * 0.95)
-                + mix(base, vec3(0.96, 0.97, 0.99), 0.34) * fres * (1.05 + bevel * 0.25)
-                + vec3(0.98, 0.99, 1.00) * (specSharp * 0.92 + specSoft * 0.22)
-                + mix(base, vec3(0.98, 0.99, 1.00), 0.58) * pulse * (0.58 + fres * 0.75);
+  vec3 solidCol = ssTint * (0.10 + wrapDiff * 0.70 + fillDiff * 0.85 + backRim * 0.90)
+                + mix(base, hiCol, 0.36) * fres * (1.02 + bevel * 0.25) * (1.0 - uLight * 0.35)
+                + hiCol * (specSharp * 0.88 + specSoft * 0.22) * (1.0 - uLight * 0.28)
+                + mix(base, hiCol, 0.55) * pulse * (0.56 + fres * 0.72) * (1.0 - uLight * 0.35);
 
-  // Wireframe-to-solid scanline reveal (frosted CAD contour -> Cryo-EM ribbon)
   float fwU = clamp(fwidth(vU * 88.0), 0.002, 0.35);
   float fwV = clamp(fwidth(vTheta * 6.0), 0.002, 0.35);
   float gU = 1.0 - smoothstep(0.0, fwU * 1.55, abs(fract(vU * 88.0 - 0.5) - 0.5));
@@ -1112,14 +1109,13 @@ void main() {
   float solidMask = smoothstep(front + 0.09, front - 0.09, vU);
   float scanBand = exp(-pow((vU - front) * 18.0, 2.0)) * smoothstep(0.0, 0.06, uMorph) * smoothstep(1.0, 0.94, uMorph);
 
-  vec3 wireFrost = mix(vec3(0.92, 0.94, 0.97), base, 0.32);
+  vec3 wireFrost = mix(hiCol, base, 0.42);
   vec3 wireCol = wireFrost * (0.24 * fres + wire * (0.94 + pulse * 0.48));
   float wireAlpha = clamp(0.06 + fres * 0.26 + wire * 0.68, 0.0, 1.0);
 
   vec3 col = mix(wireCol, solidCol, solidMask);
-  col += vec3(0.98, 0.99, 1.00) * scanBand * (0.95 + wire * 0.50);
+  col += hiCol * scanBand * (0.92 + wire * 0.45);
 
-  // Soft shoulder roll-off preserves specular detail without blowing out
   col = col / (1.0 + col * 0.22);
   float solidAlpha = clamp(0.88 + fres * 0.12, 0.0, 1.0);
   float farFog = fogExp2Fade(max(0.0, vDepth - 22.0), uFogDensity * 0.85);
@@ -1147,23 +1143,23 @@ ${FOG_EXP2_ALPHA_GLSL}
 uniform float uTime;
 uniform float uOpacity;
 uniform float uMorph;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vU;
 varying float vFrac;
 varying float vDepth;
 void main() {
-  // Crisp dashed structural biology H-bond segments
   float dash = smoothstep(-0.05, 0.25, cos(vFrac * 4.0 * 6.28318));
   float endFade = smoothstep(0.0, 0.14, vFrac) * smoothstep(1.0, 0.86, vFrac);
   float wPhase = fract(vU - uTime * 0.038);
   float pulse = exp(-wPhase * 12.0) * smoothstep(0.0, 0.04, wPhase);
   float front = uMorph * 1.24 - 0.12;
   float revealed = smoothstep(front + 0.10, front - 0.08, vU);
-  vec3 col = mix(bioPalette(vU), vec3(0.94, 0.95, 0.98), 0.65);
+  vec3 base = bioPalette(vU, uLight);
+  vec3 col = mix(base, vec3(0.94, 0.97, 1.0), 0.45 * (1.0 - uLight * 0.7));
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  float a = dash * endFade * fog * uOpacity * mix(0.22, 0.54 + pulse * 0.34, revealed);
-  gl_FragColor = vec4(col * (1.05 + pulse * 0.65), a);
+  float a = dash * endFade * fog * uOpacity * mix(0.22, 0.54 + pulse * 0.34, revealed) * mix(1.0, 0.78, uLight);
+  gl_FragColor = vec4(col * (1.05 + pulse * 0.55), a);
 }`;
 
 const STICK_VERT = /* glsl */ `
@@ -1185,17 +1181,18 @@ ${BIO_PALETTE_GLSL}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uTime;
 uniform float uOpacity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vU;
 varying float vKind;
 varying float vDepth;
 void main() {
   float breath = 0.85 + 0.15 * sin(uTime * 0.42 + vU * 8.0);
-  vec3 sideCol = mix(bioPalette(vU), vec3(0.84, 0.86, 0.90), 0.35);
-  vec3 ligCol  = vec3(0.98, 0.99, 1.00);
+  vec3 sideCol = bioPalette(vU, uLight);
+  vec3 ligCol = mix(vec3(0.95, 0.98, 1.0), sideCol * 0.78, uLight);
   vec3 col = mix(sideCol, ligCol, vKind);
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  float a = uOpacity * fog * mix(0.46, 0.80, vKind) * breath;
+  float a = uOpacity * fog * mix(0.46, 0.80, vKind) * breath * mix(1.0, 0.75, uLight);
   gl_FragColor = vec4(col * 1.05, a);
 }`;
 
@@ -1225,6 +1222,7 @@ ${BIO_PALETTE_GLSL}
 ${SOFT_POINT_FRAG}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uOpacity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vU;
 varying float vTw;
@@ -1234,12 +1232,12 @@ void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
   float halo = softDisc(gl_PointCoord);
   float core = smoothstep(0.46, 0.12, d);
-  vec3 base = bioPalette(vU);
-  vec3 ligCol = vec3(0.98, 0.99, 1.00);
+  vec3 base = bioPalette(vU, uLight);
+  vec3 ligCol = mix(vec3(0.95, 0.98, 1.0), base * 0.75, uLight);
   vec3 tint = mix(base, ligCol, step(1.5, vKind));
-  vec3 col = tint * halo * 0.85 + vec3(0.98, 0.99, 1.00) * core * 0.82;
+  vec3 col = tint * halo * 0.85 + ligCol * core * 0.82;
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  float a = (halo * 0.50 + core * 0.65) * uOpacity * vTw * fog * mix(0.72, 1.0, step(0.5, vKind));
+  float a = (halo * 0.50 + core * 0.65) * uOpacity * vTw * fog * mix(0.72, 1.0, step(0.5, vKind)) * mix(1.0, 0.80, uLight);
   gl_FragColor = vec4(col, a);
 }`;
 
@@ -1264,7 +1262,7 @@ ${FOG_EXP2_ALPHA_GLSL}
 uniform float uTime;
 uniform float uOpacity;
 uniform float uMorph;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying vec3 vNormal;
 varying vec3 vView;
@@ -1277,9 +1275,10 @@ void main() {
   float pulse = exp(-wPhase * 12.0) * smoothstep(0.0, 0.04, wPhase);
   float front = uMorph * 1.24 - 0.12;
   float scanBand = exp(-pow((vU - front) * 14.0, 2.0)) * smoothstep(0.0, 0.06, uMorph) * smoothstep(1.0, 0.94, uMorph);
-  vec3 col = mix(bioPalette(vU), vec3(0.92, 0.94, 0.98), 0.36 + scanBand * 0.42);
+  vec3 base = bioPalette(vU, uLight);
+  vec3 col = mix(base, vec3(0.92, 0.96, 1.0), (0.30 + scanBand * 0.42) * (1.0 - uLight * 0.65));
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  float a = uOpacity * fog * (0.006 + fres * (0.14 + pulse * 0.08 + scanBand * 0.18));
+  float a = uOpacity * fog * (0.006 + fres * (0.14 + pulse * 0.08 + scanBand * 0.18)) * mix(1.0, 0.58, uLight);
   gl_FragColor = vec4(col * 1.05, a);
 }`;
 
@@ -1307,16 +1306,16 @@ ${BIO_PALETTE_GLSL}
 ${SOFT_POINT_FRAG}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uOpacity;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vU;
 varying float vTw;
 varying float vDepth;
 void main() {
   float a = softDisc(gl_PointCoord);
-  vec3 col = mix(bioPalette(vU), vec3(0.86, 0.88, 0.92), 0.35);
+  vec3 col = bioPalette(vU, uLight);
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  gl_FragColor = vec4(col, a * uOpacity * vTw * fog * 0.19);
+  gl_FragColor = vec4(col, a * uOpacity * vTw * fog * mix(0.22, 0.16, uLight));
 }`;
 
 /**
@@ -1330,8 +1329,8 @@ export function createProtein({
   samples = 640,
   opacity = 1,
   px,
-  velocity = { value: 0 },
   fogDensity = { value: 0.017 },
+  light = { value: 0 },
 }) {
   const radialSegs = samples >= 560 ? 12 : samples >= 400 ? 10 : 8;
   const densityCount = Math.round(samples * 1.05);
@@ -1346,16 +1345,16 @@ export function createProtein({
     uTime: { value: 0 },
     uOpacity: { value: opacity },
     uMorph: { value: 1 },
-    uVelocity: velocity,
+    uLight: light,
     uFogDensity: fogDensity,
   };
   const group = new THREE.Group();
 
-  const additive = {
+  const overlayOpts = {
     transparent: true,
     depthTest: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: light.value > 0.5 ? THREE.NormalBlending : THREE.AdditiveBlending,
   };
 
   // 1. 3D Extruded macromolecular cartoon ribbon (wireframe scanline -> Cryo-EM solid)
@@ -1374,47 +1373,43 @@ export function createProtein({
   ribbon.renderOrder = 1;
   group.add(ribbon);
 
-  // 2. Hydrogen-bond dashed bridges (α-helix i→i+4 + antiparallel β-sheet ladders)
   const hbonds = new THREE.LineSegments(
     hbondGeo,
     new THREE.ShaderMaterial({
       uniforms,
       vertexShader: HBOND_VERT,
       fragmentShader: HBOND_FRAG,
-      ...additive,
+      ...overlayOpts,
     })
   );
   hbonds.renderOrder = 2;
   group.add(hbonds);
 
-  // 3. Protruding side-chain sticks, aromatic rings & active-pocket ligand bonds
   const sticks = new THREE.LineSegments(
     stickGeo,
     new THREE.ShaderMaterial({
       uniforms,
       vertexShader: STICK_VERT,
       fragmentShader: STICK_FRAG,
-      ...additive,
+      ...overlayOpts,
     })
   );
   sticks.renderOrder = 2;
   group.add(sticks);
 
-  // 4. Glowing atomic nodes (Cα highlights, side-chain tips, ligand heteroatoms)
   const atomPoints = new THREE.Points(
     atomGeo,
     new THREE.ShaderMaterial({
-      uniforms: { uPx: px, uTime: uniforms.uTime, uOpacity: uniforms.uOpacity, uFogDensity: fogDensity },
+      uniforms: { uPx: px, uTime: uniforms.uTime, uOpacity: uniforms.uOpacity, uLight: light, uFogDensity: fogDensity },
       vertexShader: ATOM_VERT,
       fragmentShader: ATOM_FRAG,
-      ...additive,
+      ...overlayOpts,
     })
   );
   atomPoints.frustumCulled = false;
   atomPoints.renderOrder = 3;
   group.add(atomPoints);
 
-  // 5. Translucent Fresnel Cryo-EM molecular-surface envelope
   const surfMesh = new THREE.Mesh(
     surfGeo,
     new THREE.ShaderMaterial({
@@ -1422,13 +1417,12 @@ export function createProtein({
       vertexShader: SURF_VERT,
       fragmentShader: SURF_FRAG,
       side: THREE.FrontSide,
-      ...additive,
+      ...overlayOpts,
     })
   );
   surfMesh.renderOrder = 4;
   group.add(surfMesh);
 
-  // 6. Electron-density point halo wrapping the molecular envelope
   const densityPoints = new THREE.Points(
     densityGeo,
     new THREE.ShaderMaterial({
@@ -1436,12 +1430,12 @@ export function createProtein({
         uPx: px,
         uTime: uniforms.uTime,
         uOpacity: uniforms.uOpacity,
-        uVelocity: velocity,
+        uLight: light,
         uFogDensity: fogDensity,
       },
       vertexShader: DENSITY_VERT,
       fragmentShader: DENSITY_FRAG,
-      ...additive,
+      ...overlayOpts,
     })
   );
   densityPoints.frustumCulled = false;
@@ -1493,10 +1487,20 @@ export function createProtein({
     syncDepthWrite();
   }
 
+  function setLightMode(lightOn) {
+    const b = lightOn ? THREE.NormalBlending : THREE.AdditiveBlending;
+    [hbonds, sticks, atomPoints, surfMesh, densityPoints].forEach((obj) => {
+      if (obj.material.blending !== b) {
+        obj.material.blending = b;
+        obj.material.needsUpdate = true;
+      }
+    });
+  }
+
   function dispose() {
     [ribbonGeo, hbondGeo, stickGeo, atomGeo, surfGeo, densityGeo].forEach((g) => g.dispose());
     group.traverse((m) => m.material && m.material.dispose());
   }
 
-  return { group, update, getAnchors, setOpacity, setMorph, dispose };
+  return { group, update, getAnchors, setOpacity, setMorph, setLightMode, dispose };
 }

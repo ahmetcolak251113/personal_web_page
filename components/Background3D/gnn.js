@@ -88,7 +88,7 @@ ${PALETTE_GLSL}
 ${SOFT_POINT_FRAG}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uOpacity;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vHue;
 varying float vGlow;
@@ -102,11 +102,12 @@ void main() {
   float halo = softDisc(gl_PointCoord);
   float ring = exp(-pow((d - 0.56) * 5.0, 2.0)) * (0.24 * vHub + 0.42 * vWave);
   float core = smoothstep(0.38, 0.14, d);
-  vec3 col = mix(palette(vHue), vec3(0.92, 0.94, 0.97), 0.18);
+  vec3 col = palette(vHue, uLight);
+  vec3 hi = mix(vec3(0.95, 0.98, 1.0), col * 0.72, uLight);
   float energy = (0.74 + vGlow * 0.85 + vWave * 0.82) * mix(0.45, 1.0, vIg);
-  vec3 c = col * energy * (halo + ring * 0.75) + vec3(0.98, 0.99, 1.00) * core * (0.80 + vWave * 0.36) * mix(0.5, 1.0, vIg);
+  vec3 c = col * energy * (halo + ring * 0.75) + hi * core * (0.80 + vWave * 0.36) * mix(0.5, 1.0, vIg);
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  gl_FragColor = vec4(c, (halo * 0.68 + ring * 0.44 + core * 0.86) * uOpacity * vTw * fog);
+  gl_FragColor = vec4(c, (halo * 0.68 + ring * 0.44 + core * 0.86) * uOpacity * vTw * fog * mix(1.0, 0.82, uLight));
 }`;
 
 const EDGE_VERT = /* glsl */ `
@@ -136,7 +137,7 @@ const EDGE_FRAG = /* glsl */ `
 ${PALETTE_GLSL}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uOpacity;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vHue;
 varying float vGlow;
@@ -144,10 +145,10 @@ varying float vWave;
 varying float vIg;
 varying float vDepth;
 void main() {
-  vec3 col = mix(palette(vHue), vec3(0.82, 0.84, 0.88), 0.16);
-  float e = (0.82 + vGlow * 1.05 + vWave * 1.00) * mix(0.48, 1.0, vIg);
+  vec3 col = palette(vHue, uLight);
+  float e = (0.82 + vGlow * 0.95 + vWave * 0.92) * mix(0.48, 1.0, vIg) * mix(1.0, 0.92, uLight);
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  float a = uOpacity * fog * (0.22 + vGlow * 0.38 + vWave * 0.32) * mix(0.52, 1.0, vIg);
+  float a = uOpacity * fog * (0.24 + vGlow * 0.36 + vWave * 0.32) * mix(0.52, 1.0, vIg) * mix(1.0, 0.68, uLight);
   gl_FragColor = vec4(col * e, a);
 }`;
 
@@ -180,7 +181,7 @@ ${SOFT_POINT_FRAG}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uOpacity;
 uniform float uTime;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vHue;
 varying float vWave;
@@ -194,10 +195,11 @@ void main() {
   float ring1 = exp(-pow((d - 0.48) * 10.0, 2.0));
   float ring2 = exp(-pow((d - 0.78) * 12.0, 2.0));
   float sweep = 0.72 + 0.28 * sin(atan(uv.y, uv.x) * 2.0 - uTime * 0.26);
-  vec3 col = mix(palette(vHue), vec3(0.94, 0.96, 0.99), 0.34 + vWave * 0.32);
+  vec3 base = palette(vHue, uLight);
+  vec3 col = mix(base, vec3(0.95, 0.98, 1.0), (0.28 + vWave * 0.28) * (1.0 - uLight * 0.72));
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  float a = uOpacity * vIg * fog * (aura * 0.16 + (ring1 * 0.20 + ring2 * 0.10) * sweep) * (0.72 + vWave * 0.55 + vGlow * 0.45);
-  gl_FragColor = vec4(col * (1.0 + vWave * 0.48), a);
+  float a = uOpacity * vIg * fog * (aura * 0.16 + (ring1 * 0.20 + ring2 * 0.10) * sweep) * (0.72 + vWave * 0.55 + vGlow * 0.45) * mix(1.0, 0.65, uLight);
+  gl_FragColor = vec4(col * (1.0 + vWave * 0.42), a);
 }`;
 
 const MSG_VERT = /* glsl */ `
@@ -240,7 +242,7 @@ ${PALETTE_GLSL}
 ${SOFT_POINT_FRAG}
 ${FOG_EXP2_ALPHA_GLSL}
 uniform float uOpacity;
-uniform float uVelocity;
+uniform float uLight;
 uniform float uFogDensity;
 varying float vHue;
 varying float vFade;
@@ -251,9 +253,10 @@ void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
   float halo = softDisc(gl_PointCoord);
   float core = smoothstep(0.35, 0.08, d);
-  vec3 col = mix(palette(vHue), vec3(0.98, 0.99, 1.00), 0.50 + vWave * 0.25);
+  vec3 base = palette(vHue, uLight);
+  vec3 col = mix(base, vec3(0.96, 0.99, 1.0), (0.45 + vWave * 0.25) * (1.0 - uLight * 0.70));
   float fog = fogExp2Fade(vDepth, uFogDensity);
-  gl_FragColor = vec4(col, (halo * 0.68 + core * 0.58) * vFade * uOpacity * vIg * fog * (0.62 + vWave * 0.54));
+  gl_FragColor = vec4(col, (halo * 0.68 + core * 0.58) * vFade * uOpacity * vIg * fog * (0.62 + vWave * 0.54) * mix(1.0, 0.78, uLight));
 }`;
 
 const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
@@ -272,6 +275,7 @@ export function createGNN({
   px,
   velocity = { value: 0 },
   fogDensity = { value: 0.017 },
+  light = { value: 0 },
 }) {
   const rand = mulberry32(20260218);
   const gauss = () =>
@@ -392,6 +396,7 @@ export function createGNN({
     uTime: { value: 0 },
     uVelocity: velocity,
     uReveal: { value: 1 },
+    uLight: light,
     uFogDensity: fogDensity,
     uMouse: { value: new THREE.Vector3(999, 999, 999) },
     uMouseOn: { value: 0 },
@@ -399,6 +404,11 @@ export function createGNN({
     uOpacity: { value: opacity },
   };
   const group = new THREE.Group();
+  const overlayOpts = {
+    transparent: true,
+    depthWrite: false,
+    blending: light.value > 0.5 ? THREE.NormalBlending : THREE.AdditiveBlending,
+  };
 
   // --- cluster hub constellation lightmap halos ---
   const validHubs = clusterHubs.filter((i) => i >= 0);
@@ -419,7 +429,7 @@ export function createGNN({
   hubGeo.setAttribute('aCluster', new THREE.BufferAttribute(hCluster, 1));
   const hubHalos = new THREE.Points(
     hubGeo,
-    new THREE.ShaderMaterial({ uniforms, vertexShader: HUB_VERT, fragmentShader: HUB_FRAG, ...additive })
+    new THREE.ShaderMaterial({ uniforms, vertexShader: HUB_VERT, fragmentShader: HUB_FRAG, ...overlayOpts })
   );
   hubHalos.frustumCulled = false;
   group.add(hubHalos);
@@ -448,7 +458,7 @@ export function createGNN({
   nodeGeo.setAttribute('aHop', new THREE.BufferAttribute(nHop, 1));
   const nodePoints = new THREE.Points(
     nodeGeo,
-    new THREE.ShaderMaterial({ uniforms, vertexShader: NODE_VERT, fragmentShader: NODE_FRAG, ...additive })
+    new THREE.ShaderMaterial({ uniforms, vertexShader: NODE_VERT, fragmentShader: NODE_FRAG, ...overlayOpts })
   );
   nodePoints.frustumCulled = false;
   group.add(nodePoints);
@@ -480,7 +490,7 @@ export function createGNN({
   edgeGeo.setAttribute('aHop', new THREE.BufferAttribute(eHop, 1));
   const edgeLines = new THREE.LineSegments(
     edgeGeo,
-    new THREE.ShaderMaterial({ uniforms, vertexShader: EDGE_VERT, fragmentShader: EDGE_FRAG, ...additive })
+    new THREE.ShaderMaterial({ uniforms, vertexShader: EDGE_VERT, fragmentShader: EDGE_FRAG, ...overlayOpts })
   );
   edgeLines.frustumCulled = false;
   group.add(edgeLines);
@@ -531,7 +541,7 @@ export function createGNN({
   msgGeo.setAttribute('aHop', new THREE.BufferAttribute(mHop, 1));
   const msgPoints = new THREE.Points(
     msgGeo,
-    new THREE.ShaderMaterial({ uniforms, vertexShader: MSG_VERT, fragmentShader: MSG_FRAG, ...additive })
+    new THREE.ShaderMaterial({ uniforms, vertexShader: MSG_VERT, fragmentShader: MSG_FRAG, ...overlayOpts })
   );
   msgPoints.frustumCulled = false;
   group.add(msgPoints);
@@ -546,8 +556,15 @@ export function createGNN({
   const ndc = new THREE.Vector2();
   let targetOn = 0;
 
-  /** Call every frame while the graph is near the viewport. */
+  let lastPtrX = 999;
+  let lastPtrY = 999;
   function updatePointer(camera, pointerNdc, active) {
+    targetOn = active ? 1 : 0;
+    if (!active && Math.abs(pointerNdc.x - lastPtrX) < 0.002 && Math.abs(pointerNdc.y - lastPtrY) < 0.002) {
+      return;
+    }
+    lastPtrX = pointerNdc.x;
+    lastPtrY = pointerNdc.y;
     group.updateWorldMatrix(true, false);
     camera.getWorldDirection(camDir);
     origin.setFromMatrixPosition(group.matrixWorld);
@@ -561,7 +578,6 @@ export function createGNN({
       }
       targetMouse.copy(hit);
     }
-    targetOn = active ? 1 : 0;
   }
 
   const topIndices = pos
@@ -618,10 +634,20 @@ export function createGNN({
     msgGeo.setDrawRange(0, Math.max(0, Math.floor(P * f)));
   }
 
+  function setLightMode(lightOn) {
+    const b = lightOn ? THREE.NormalBlending : THREE.AdditiveBlending;
+    [hubHalos, nodePoints, edgeLines, msgPoints].forEach((obj) => {
+      if (obj.material.blending !== b) {
+        obj.material.blending = b;
+        obj.material.needsUpdate = true;
+      }
+    });
+  }
+
   function dispose() {
     [hubGeo, nodeGeo, edgeGeo, msgGeo].forEach((g) => g.dispose());
     group.traverse((m) => m.material && m.material.dispose());
   }
 
-  return { group, update, updatePointer, getInputAnchors, setOpacity, setReveal, setParticleFraction, dispose };
+  return { group, update, updatePointer, getInputAnchors, setOpacity, setReveal, setParticleFraction, setLightMode, dispose };
 }

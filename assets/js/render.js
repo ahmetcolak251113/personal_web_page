@@ -16,7 +16,6 @@ function h(tag, props = {}, ...children) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
     else if (k === 'text') el.textContent = v;
-    else if (k === 'html') el.innerHTML = v;
     else if (k === 'style') el.setAttribute('style', v);
     else el.setAttribute(k, v === true ? '' : v);
   }
@@ -166,7 +165,7 @@ export function renderResearch(items) {
         'article',
         { ...reveal(i), class: 'rcard glass reveal', 'data-accent': r.accent || 'cyan' },
         h('div', { class: 'rcard-head' }, h('span', { class: 'status', text: pick(r.status) }), icn),
-        h('h3', { text: pick(r.title) }),
+        h('h4', { text: pick(r.title) }),
         h('p', { text: pick(r.summary) }),
         r.links?.length &&
           h(
@@ -192,7 +191,11 @@ const TYPE_LABEL = {
 };
 const typeLabel = (t) => (TYPE_LABEL[t] || [t, t])[getLang() === 'tr' ? 1 : 0];
 
-export const pubState = { type: 'all', query: '' };
+const initParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
+export const pubState = {
+  type: initParams.get('type') || 'all',
+  query: initParams.get('q') || '',
+};
 
 function bibtex(p) {
   const authors = p.authors.map((a) => {
@@ -302,16 +305,23 @@ export function renderPublications(pubs) {
       try {
         await navigator.clipboard.writeText(bibtex(p));
         btn.dataset.copying = '1';
-        const orig = btn.innerHTML;
+        const orig = [...btn.childNodes];
         btn.classList.add('is-copied');
         btn.replaceChildren(icon('check'), tt('pubs.copied', 'Copied!'));
         setTimeout(() => {
           btn.classList.remove('is-copied');
-          btn.innerHTML = orig;
+          btn.replaceChildren(...orig);
           delete btn.dataset.copying;
         }, 1600);
       } catch (e) {
-        window.prompt('BibTeX', bibtex(p));
+        const body = btn.closest('.pub-body');
+        if (!body) return;
+        let box = body.querySelector('.bib-preview');
+        if (box) box.remove();
+        else {
+          box = h('pre', { class: 'bib-preview', tabindex: '0', text: bibtex(p) });
+          body.append(box);
+        }
       }
     })
   );
@@ -333,16 +343,26 @@ export function applyPubFilter() {
   const empty = $('#pub-empty');
   if (empty) empty.hidden = shown > 0;
   document.querySelectorAll('#pub-filters .filter').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === pubState.type)));
+  try {
+    const url = new URL(window.location.href);
+    if (pubState.type && pubState.type !== 'all') url.searchParams.set('type', pubState.type);
+    else url.searchParams.delete('type');
+    if (pubState.query.trim()) url.searchParams.set('q', pubState.query.trim());
+    else url.searchParams.delete('q');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch (e) { /* ignore */ }
 }
 
 export function bindPublicationControls() {
+  const search = $('#pub-search');
+  if (search && pubState.query) search.value = pubState.query;
   $('#pub-filters')?.addEventListener('click', (e) => {
     const b = e.target.closest('.filter');
     if (!b) return;
     pubState.type = b.dataset.type;
     applyPubFilter();
   });
-  $('#pub-search')?.addEventListener('input', (e) => {
+  search?.addEventListener('input', (e) => {
     pubState.query = e.target.value;
     applyPubFilter();
   });
@@ -354,22 +374,49 @@ export function renderProjects(items) {
   if (!grid) return;
   grid.replaceChildren(
     ...items.map((p, i) => {
+      const idx = String(i + 1).padStart(2, '0');
+      const featured = i === 0;
       const foot = (p.links || []).map((l) =>
         h(
           'a',
-          { class: 'btn btn-glass btn-sm', href: l.href, ...ext(l.href) },
+          { class: `btn ${featured ? 'btn-primary' : 'btn-glass'} btn-sm`, href: l.href, ...ext(l.href) },
           icon(l.type === 'code' ? 'github' : 'arrow'),
           l.type === 'code' ? tt('projects.code', 'View on GitHub') : tt('projects.demo', 'Try the demo')
         )
       );
       if (p.status) foot.push(h('span', { class: 'status-tag', text: pick(p.status) }));
+      const meta = h(
+        'div',
+        { class: 'pcard-meta' },
+        h('span', { text: idx }),
+        featured ? h('span', { class: 'status-tag', text: tt('projects.featured', 'Featured') }) : null
+      );
+      const tags = h('div', { class: 'tags' }, (p.tags || []).map((t) => h('span', { class: 'tag', text: t })));
+
+      if (featured) {
+        return h(
+          'article',
+          { class: 'pcard glass reveal is-featured', style: `--i:${i % 6}` },
+          h(
+            'div',
+            { class: 'pcard-main' },
+            meta,
+            h('h3', { text: pick(p.title) }),
+            h('p', { text: pick(p.description) }),
+            p.impact && h('p', { class: 'impact', text: pick(p.impact) })
+          ),
+          h('div', { class: 'pcard-side' }, tags, foot.length && h('div', { class: 'foot' }, foot))
+        );
+      }
+
       return h(
         'article',
         { class: 'pcard glass reveal', style: `--i:${i % 6}` },
+        meta,
         h('h3', { text: pick(p.title) }),
         h('p', { text: pick(p.description) }),
         p.impact && h('p', { class: 'impact', text: pick(p.impact) }),
-        h('div', { class: 'tags' }, (p.tags || []).map((t) => h('span', { class: 'tag', text: t }))),
+        tags,
         foot.length && h('div', { class: 'foot' }, foot)
       );
     })

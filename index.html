@@ -6,7 +6,7 @@
 <title data-i18n="meta.title">Ahmet Çolak — PhD Candidate · Geometric Deep Learning &amp; Graph Theory</title>
 <meta name="description" content="Ahmet Çolak — PhD candidate in Information Technology at Ege University. Geometric deep learning, graph neural networks, spectral graph theory, and mathematically grounded AI." data-i18n-attr="content:meta.desc" />
 <meta name="author" content="Ahmet Çolak" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#040405" />
 <link rel="canonical" href="https://ahmetcolak.xyz/" />
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
@@ -43,10 +43,10 @@
 }
 </script>
 
-<!-- Fonts: Inter (body), Space Grotesk (headings), JetBrains Mono (meta/code) -->
+<!-- Fonts: DM Sans (body), Space Grotesk (headings), JetBrains Mono (telemetry/code) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="assets/css/style.css" />
 <link rel="modulepreload" href="assets/js/main.js" />
@@ -59,11 +59,12 @@
   try { ls = window.localStorage; } catch (e) { ls = null; }
   var theme = (ls && ls.getItem('theme')) || 'dark';
   d.setAttribute('data-theme', theme);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', theme === 'light' ? '#f4f4f2' : '#040405');
   var q = (location.search.match(/[?&]lang=(en|tr)/) || [])[1];
   var lang = q || (ls && ls.getItem('lang')) || ((navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
   d.setAttribute('lang', lang);
   d.classList.add('js');
-  if (lang === 'tr') { d.classList.add('i18n-wait'); setTimeout(function () { d.classList.remove('i18n-wait'); }, 2500); }
 })();
 </script>
 </head>
@@ -99,6 +100,7 @@
 <div class="bg-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="bg-veil" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
+<div class="cursor-aura" aria-hidden="true"></div>
 
 <!-- ============ Header ============ -->
 <header class="site-header">
@@ -144,7 +146,7 @@
   <a class="chamber-pip active" href="#home" data-chamber="home" aria-current="location">
     <span class="pip-tick" aria-hidden="true"></span>
     <span class="pip-dot" aria-hidden="true"></span>
-    <span class="pip-code"><span class="pip-idx">00</span><span class="pip-name" data-i18n="rail.topology">TOPOLOGY</span></span>
+    <span class="pip-code"><span class="pip-idx">00</span><span class="pip-name" data-i18n="rail.topology">KNOTS</span></span>
   </a>
   <a class="chamber-pip" href="#about" data-chamber="about">
     <span class="pip-tick" aria-hidden="true"></span>
@@ -154,17 +156,17 @@
   <a class="chamber-pip" href="#research" data-chamber="research">
     <span class="pip-tick" aria-hidden="true"></span>
     <span class="pip-dot" aria-hidden="true"></span>
-    <span class="pip-code"><span class="pip-idx">02</span><span class="pip-name" data-i18n="rail.research">RESEARCH</span></span>
+    <span class="pip-code"><span class="pip-idx">02</span><span class="pip-name" data-i18n="rail.research">PROTEIN</span></span>
   </a>
   <a class="chamber-pip" href="#publications" data-chamber="publications">
     <span class="pip-tick" aria-hidden="true"></span>
     <span class="pip-dot" aria-hidden="true"></span>
-    <span class="pip-code"><span class="pip-idx">03</span><span class="pip-name" data-i18n="rail.index">INDEX</span></span>
+    <span class="pip-code"><span class="pip-idx">03</span><span class="pip-name" data-i18n="rail.index">GNN</span></span>
   </a>
   <a class="chamber-pip" href="#projects" data-chamber="projects">
     <span class="pip-tick" aria-hidden="true"></span>
     <span class="pip-dot" aria-hidden="true"></span>
-    <span class="pip-code"><span class="pip-idx">04</span><span class="pip-name" data-i18n="rail.code">CODE</span></span>
+    <span class="pip-code"><span class="pip-idx">04</span><span class="pip-name" data-i18n="rail.code">ANN</span></span>
   </a>
   <a class="chamber-pip" href="#teaching" data-chamber="teaching">
     <span class="pip-tick" aria-hidden="true"></span>
@@ -189,9 +191,10 @@
     <p class="hero-focus reveal mask-line" style="--i:3"><span class="mask-inner" data-i18n="hero.focus">Focusing on geometric deep learning, graph neural networks and spectral graph theory — developing mathematically grounded, interpretable AI algorithms.</span></p>
 
     <ul class="hero-chips reveal" style="--i:4">
-      <li><i class="dot dot-cyan"></i><span data-i18n="hero.chip1">Geometric deep learning</span></li>
-      <li><i class="dot dot-violet"></i><span data-i18n="hero.chip2">Graph neural networks</span></li>
-      <li><i class="dot dot-green"></i><span data-i18n="hero.chip3">Spectral graph theory</span></li>
+      <li><a href="#about"><i class="dot dot-cyan" aria-hidden="true"></i><span data-i18n="hero.chip1">Knots &amp; topology</span></a></li>
+      <li><a href="#research"><i class="dot dot-green" aria-hidden="true"></i><span data-i18n="hero.chip2">Protein geometry</span></a></li>
+      <li><a href="#publications"><i class="dot dot-violet" aria-hidden="true"></i><span data-i18n="hero.chip3">Graph neural nets (GNN)</span></a></li>
+      <li><a href="#projects"><i class="dot dot-ice" aria-hidden="true"></i><span data-i18n="hero.chip4">Neural networks (ANN)</span></a></li>
     </ul>
 
     <div class="hero-cta reveal" style="--i:5">
@@ -216,7 +219,7 @@
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section id="about" class="section" data-station="0.45">
+<section id="about" class="section" data-station="0.52">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow mono"><span class="idx">01</span><span data-i18n="about.eyebrow">About</span></p>
@@ -300,7 +303,7 @@
 </section>
 
 <!-- ============ PUBLICATIONS ============ -->
-<section id="publications" class="section" data-station="1.55">
+<section id="publications" class="section" data-station="2">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow mono"><span class="idx">03</span><span data-i18n="pubs.eyebrow">Publications</span></p>
@@ -312,7 +315,7 @@
       <div class="filters" id="pub-filters" role="group" aria-label="Filter publications" data-i18n-attr="aria-label:pubs.filter"></div>
       <label class="search">
         <svg aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="pub-search" type="search" placeholder="Search title or keyword" data-i18n-attr="placeholder:pubs.search" autocomplete="off" />
+        <input id="pub-search" type="search" placeholder="Search title or keyword…" data-i18n-attr="placeholder:pubs.search" autocomplete="off" />
       </label>
     </div>
     <ol class="pub-list" id="pub-list"></ol>
@@ -321,14 +324,14 @@
 </section>
 
 <!-- ============ PROJECTS ============ -->
-<section id="projects" class="section" data-station="2">
+<section id="projects" class="section" data-station="3">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow mono"><span class="idx">04</span><span data-i18n="projects.eyebrow">Projects &amp; code</span></p>
       <h2 data-i18n="projects.title">Things I have built</h2>
       <p class="lead" data-i18n="projects.lead">Applied work built with FastAPI, PyTorch and friends — from retrieval systems to constraint solvers.</p>
     </header>
-    <div class="grid grid-2" id="projects-grid"></div>
+    <div class="projects-bento" id="projects-grid"></div>
     <div class="center reveal">
       <a class="btn btn-glass" href="https://github.com/ahmetcolak251113" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span data-i18n="projects.github">All repositories on GitHub</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
@@ -336,7 +339,7 @@
 </section>
 
 <!-- ============ TEACHING ============ -->
-<section id="teaching" class="section" data-station="2">
+<section id="teaching" class="section" data-station="3">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow mono"><span class="idx">05</span><span data-i18n="teaching.eyebrow">Teaching &amp; coursework</span></p>
@@ -356,7 +359,7 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section id="contact" class="section" data-station="2">
+<section id="contact" class="section" data-station="3">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow mono"><span class="idx">06</span><span data-i18n="contact.eyebrow">Contact</span></p>
@@ -364,20 +367,43 @@
       <p class="lead" data-i18n="contact.lead">Write to me about a project, a collaboration idea — or just to say hello.</p>
     </header>
 
-    <div class="grid grid-2 contact-grid">
-      <div class="contact-links reveal" data-socials="contact">
-        <a class="contact-link glass" href="mailto:ahmetcolakofficial@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b data-i18n="contact.email">Email</b><small>ahmetcolakofficial@hotmail.com</small></span></a>
-        <a class="contact-link glass" href="https://github.com/ahmetcolak251113" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span><b>GitHub</b><small>github.com/ahmetcolak251113</small></span></a>
-        <a class="contact-link glass" href="https://linkedin.com/in/ahmetc0lak" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span><b>LinkedIn</b><small>linkedin.com/in/ahmetc0lak</small></span></a>
+    <div class="grid contact-grid">
+      <div class="contact-dock reveal">
+        <div class="glass card contact-intro">
+          <p data-i18n="contact.note">Open to research collaborations in geometric deep learning, algorithmic AI engineering, and technical training.</p>
+          <div class="copy-email-row">
+            <button type="button" class="btn btn-glass btn-sm" id="copy-email" data-email="ahmetcolakofficial@hotmail.com">
+              <svg aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="contact.copyEmail">Copy email address</span>
+            </button>
+            <span id="copy-email-status" class="copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="contact-links" data-socials="contact">
+          <a class="contact-link glass" href="mailto:ahmetcolakofficial@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b data-i18n="contact.email">Email</b><small>ahmetcolakofficial@hotmail.com</small></span></a>
+          <a class="contact-link glass" href="https://github.com/ahmetcolak251113" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg><span><b>GitHub</b><small>github.com/ahmetcolak251113</small></span></a>
+          <a class="contact-link glass" href="https://linkedin.com/in/ahmetc0lak" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span><b>LinkedIn</b><small>linkedin.com/in/ahmetc0lak</small></span></a>
+        </div>
       </div>
 
       <form id="contact-form" class="glass card form reveal" style="--i:1" novalidate>
-        <label><span data-i18n="form.name">Full name</span><input type="text" name="name" autocomplete="name" required /></label>
-        <label><span data-i18n="form.email">Email</span><input type="email" name="email" autocomplete="email" required /></label>
-        <label><span data-i18n="form.message">Message</span><textarea name="message" rows="5" required></textarea></label>
+        <div class="field">
+          <label for="c-name" data-i18n="form.name">Full name</label>
+          <input id="c-name" type="text" name="name" autocomplete="name" placeholder="Ada Lovelace…" data-i18n-attr="placeholder:form.namePh" aria-describedby="err-name" required />
+          <p id="err-name" class="field-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="c-email" data-i18n="form.email">Email</label>
+          <input id="c-email" type="email" name="email" autocomplete="email" spellcheck="false" inputmode="email" placeholder="name@domain.com…" data-i18n-attr="placeholder:form.emailPh" aria-describedby="err-email" required />
+          <p id="err-email" class="field-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="c-msg" data-i18n="form.message">Message</label>
+          <textarea id="c-msg" name="message" rows="5" placeholder="Research idea, project scope, or note…" data-i18n-attr="placeholder:form.msgPh" aria-describedby="err-msg" required></textarea>
+          <p id="err-msg" class="field-err" role="alert"></p>
+        </div>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
         <div class="form-row">
-          <button class="btn btn-primary" type="submit"><span data-i18n="form.send">Send message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button id="form-submit" class="btn btn-primary" type="submit"><span data-i18n="form.send">Send message</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -390,7 +416,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <p>© <span id="year">2026</span> Ahmet Çolak · <span data-i18n="footer.rights">All rights reserved.</span></p>
-    <p class="mono muted"><span data-i18n="footer.updated">Last updated</span>: <time id="last-updated" datetime="2026-12-20">2026-12-20</time></p>
+    <p class="mono muted"><span data-i18n="footer.updated">Last updated</span>: <time id="last-updated" datetime="2026-12-25">2026-12-25</time></p>
     <p class="muted"><a href="#home" data-i18n="footer.top">Back to top ↑</a></p>
   </div>
 </footer>

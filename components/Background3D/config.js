@@ -1,83 +1,86 @@
 /**
- * Background3D — shared configuration.
+ * Background3D — shared configuration (4-Chamber Fluid Observatory).
  *
- * Everything that is "tunable" lives here: colour palette, quality tiers and
- * the vertical spacing between the three "stations" (knots / protein / GNN)
- * that the camera travels through while the page is scrolled.
+ * Chambers:
+ *   0  Hero          -> Liquid Chrome / Thin-Film Knots (Trefoil & Figure-Eight)
+ *   1  Research      -> Bioluminescent Liquid-Glass Protein Manifold
+ *   2  Publications  -> Fluid-Advected GNN Topology & Message Passing
+ *   3  Projects/Tech -> Deep Multi-Layer ANN & Residual Tensor Lattice
  */
 
-/** Monochrome pure-white / frosted silver-pearl palette. Hex values are used by the JS side only;
- *  the GLSL palette in shaders.js mirrors these monochrome tones. */
 export const COLORS = {
-  white: 0xfafcff,
-  frost: 0xd1d6e0,
-  silver: 0x9ea6b3,
-  smoke: 0x737a8a,
+  silver: 0xf4f4f5,
+  titanium: 0xa1a1aa,
+  graphite: 0x3f3f46,
+  ivory: 0xfafaf9,
 };
 
-/** World-space distance between two consecutive stations on the Y axis. */
+/** World-space distance between consecutive chambers along Y. */
 export const STATION_SPACING = 14.5;
 
-/** Locked camera field-of-view (degrees) — zero scroll zoom. */
+/** Fixed FOV across full scroll (zero dolly zoom). */
 export const BASE_FOV = 50;
 export const FOV_BOOST = 0;
 
-/** Base camera distance on desktop / portrait screens. */
+/** Camera depth on desktop / portrait screens. */
 export const CAMERA_Z = 18;
 export const CAMERA_Z_PORTRAIT = 23;
 
-/** Whisper-thin architectural halo arc opacity (0.08–0.11). */
-export const CHAMBER_RING_OPACITY = 0.095;
+/** Architectural chamber halo opacity (disabled by default for clean gallery look). */
+export const CHAMBER_RING_OPACITY = 0.0;
 
-/** Pure black room fog (active in dark mode; disabled/transparent-safe in light mode). */
-export const FOG_COLOR = 0x000000;
-export const FOG_DENSITY = 0.017;
+/** Pure pitch-obsidian depth fog for luxury black studio look. */
+export const FOG_COLOR = 0x020203;
+export const FOG_DENSITY = 0.013;
 
-/**
- * Quality tiers. The renderer starts in the tier returned by
- * `pickInitialTier()` and the adaptive monitor in index.js may step down
- * (never up) when the frame time is too high.
- */
 export const TIERS = [
   {
     name: 'high',
     dpr: 2,
     antialias: true,
-    knotSegments: 260,
-    knotRadial: 12,
-    proteinSamples: 640,
-    gnnNodes: 96,
-    gnnParticles: 150,
-    dust: 900,
-    beads: 28,
+    fluidRes: 256,
+    knotSegments: 240,
+    knotRadial: 14,
+    proteinSamples: 600,
+    gnnNodes: 90,
+    gnnParticles: 140,
+    annLayers: [7, 11, 14, 9, 5],
+    annParticles: 160,
+    dust: 780,
+    beads: 26,
   },
   {
     name: 'medium',
     dpr: 1.5,
     antialias: true,
-    knotSegments: 180,
+    fluidRes: 192,
+    knotSegments: 170,
     knotRadial: 10,
-    proteinSamples: 460,
-    gnnNodes: 64,
-    gnnParticles: 96,
-    dust: 520,
+    proteinSamples: 440,
+    gnnNodes: 62,
+    gnnParticles: 92,
+    annLayers: [6, 9, 11, 7, 4],
+    annParticles: 108,
+    dust: 460,
     beads: 18,
   },
   {
     name: 'low',
     dpr: 1,
     antialias: false,
+    fluidRes: 128,
     knotSegments: 120,
     knotRadial: 8,
-    proteinSamples: 320,
+    proteinSamples: 300,
     gnnNodes: 40,
     gnnParticles: 56,
-    dust: 260,
-    beads: 10,
+    annLayers: [5, 7, 8, 6, 4],
+    annParticles: 64,
+    dust: 240,
+    beads: 12,
   },
 ];
 
-/** Choose a sensible starting tier from cheap hardware hints. */
 export function pickInitialTier() {
   const nav = typeof navigator !== 'undefined' ? navigator : {};
   const small = Math.min(window.innerWidth, window.innerHeight) < 600;
@@ -85,7 +88,7 @@ export function pickInitialTier() {
   const mem = nav.deviceMemory || 4;
   const cores = nav.hardwareConcurrency || 4;
 
-  if ((small || coarse) && (mem <= 2 || cores <= 4)) return 2; // low
-  if (small || coarse || mem <= 4 || cores <= 4) return 1; // medium
-  return 0; // high
+  if ((small || coarse) && (mem <= 2 || cores <= 4)) return 2;
+  if (small || coarse || mem <= 4 || cores <= 4) return 1;
+  return 0;
 }
